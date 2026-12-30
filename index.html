@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ريم محمد — معرض الأعمال</title>
+<meta name="description" content="Reem Mohammed — website and Android app developer. Real work: the Forsa tender app, the Abu Faris Engineering website, the Fatima Legal Consultancy website design, the Al-Waha Exchange website design, and a presentation demo for Sheikh Abdo Al-Azhari marital &amp; family counselling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef2f5; --surface:#ffffff; --surface-2:#e3ebf0;
+    --ink:#0d1b26; --muted:#4c6272; --line:#cfdde6;
+    --teal:#0b7a66; --teal-ink:#ffffff; --teal-soft:#d9efe9;
+    --amber:#b45309; --amber-soft:#fbeed3;
+    --legal:#7c5c1e; --legal-soft:#f0e7cf;
+    --exchange:#1d5fa8; --exchange-soft:#dcebf7;
+    --counsel:#8a3b5e; --counsel-soft:#f6e0ea;
+    --navy:#0d2436; --navy-2:#12334c;
+    --shadow:0 18px 44px rgba(13,36,54,.13);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a131b; --surface:#111e2a; --surface-2:#182837;
+      --ink:#ecf3f8; --muted:#a7bccb; --line:#263c4f;
+      --teal:#2bb79b; --teal-ink:#06231d; --teal-soft:#12352e;
+      --amber:#f2b04a; --amber-soft:#3a2c12;
+      --legal:#d9b45c; --legal-soft:#38300f;
+      --exchange:#6fb1e8; --exchange-soft:#16324d;
+      --counsel:#e08bb0; --counsel-soft:#3d1f2e;
+      --navy:#0d2436; --navy-2:#16405f;
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","Archivo",system-ui,sans-serif;
+    line-height:1.75; font-size:17px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  html[dir="ltr"] body{ font-family:"Archivo","IBM Plex Sans Arabic",system-ui,sans-serif; line-height:1.65; }
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{display:flex;align-items:center;gap:14px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:700}
+  .brand .mark{
+    width:40px;height:40px;border-radius:11px;flex:none;
+    background:var(--navy);color:#fff;display:grid;place-items:center;
+    font-family:"Archivo",sans-serif;font-weight:800;font-size:15px;letter-spacing:.02em;
+  }
+  .brand .name{font-family:"Archivo","IBM Plex Sans Arabic",sans-serif;font-size:17px}
+  .nav{margin-inline-start:auto;display:flex;align-items:center;gap:6px}
+  .nav a{
+    text-decoration:none;font-weight:600;font-size:15.5px;color:var(--muted);
+    padding:10px 13px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;
+  }
+  .nav a:hover{color:var(--ink);background:var(--surface-2)}
+  .lang-btn{
+    font:inherit;font-weight:700;font-size:15px;cursor:pointer;
+    min-height:44px;min-width:64px;padding:8px 16px;border-radius:999px;
+    border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  }
+  .lang-btn:hover{border-color:var(--teal);color:var(--teal)}
+  @media (max-width:560px){ .nav a{display:none} }
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 54px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
+  @media (max-width:860px){ .hero{padding:42px 0 36px} .hero-grid{grid-template-columns:1fr;gap:30px} }
+  .role{
+    display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15.5px;
+    color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:6px 16px;
+  }
+  .role .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);flex:none}
+  h1{
+    font-family:"Archivo","IBM Plex Sans Arabic",sans-serif;
+    font-size:clamp(44px,8.5vw,76px);line-height:1.08;margin:20px 0 6px;font-weight:800;letter-spacing:-.015em;
+  }
+  .hero .tagline{font-size:clamp(21px,3.4vw,27px);font-weight:700;margin:0 0 14px}
+  .hero .intro{color:var(--muted);font-size:18px;margin:0;max-width:34em}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;
+    min-height:52px;padding:12px 24px;border-radius:14px;font-size:16.5px;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--teal);color:var(--teal-ink)}
+  .btn-primary:hover{filter:brightness(1.07)}
+  .btn-ghost{background:var(--surface);border:1.5px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+
+  .live-panel{
+    background:var(--navy);color:#eaf2f8;border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);
+  }
+  .live-panel h2{font-size:16px;margin:0 0 4px;color:#9fd8c9;font-weight:700}
+  .live-panel .count{
+    font-family:"Archivo",sans-serif;font-size:52px;font-weight:800;line-height:1.1;margin:0;
+  }
+  .live-panel .count-label{color:#b9cfdd;margin:2px 0 20px;font-size:15.5px}
+  .live-row{
+    display:flex;align-items:center;gap:13px;text-decoration:none;color:#eaf2f8;
+    padding:14px 6px;border-top:1px solid rgba(255,255,255,.14);min-height:56px;border-radius:8px;
+  }
+  .live-row:hover{background:rgba(255,255,255,.06)}
+  .live-row .ic{
+    width:42px;height:42px;border-radius:11px;flex:none;display:grid;place-items:center;
+    background:rgba(255,255,255,.1);
+  }
+  .live-row b{display:block;font-size:16.5px;line-height:1.4}
+  .live-row small{color:#a9c2d4;font-size:14px;line-height:1.4;display:block}
+  .live-row .go{margin-inline-start:auto;color:#9fd8c9;font-size:19px;flex:none}
+  html[dir="rtl"] .live-row .go{transform:scaleX(-1)}
+
+  /* ---------- sections ---------- */
+  section{padding:34px 0}
+  .sec-head{margin-bottom:26px}
+  .sec-head h2{font-size:clamp(27px,4.5vw,36px);margin:0 0 6px;font-weight:700;line-height:1.3}
+  .sec-head p{color:var(--muted);margin:0;max-width:40em}
+
+  /* ---------- project cards ---------- */
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media (max-width:1020px){ .projects{grid-template-columns:1fr 1fr} .projects .card:last-child{grid-column:1/-1} }
+  @media (max-width:680px){ .projects{grid-template-columns:1fr} .projects .card:last-child{grid-column:auto} }
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);
+  }
+  .card-visual{padding:30px 30px 0;display:flex;justify-content:center}
+  .visual-forsa{background:linear-gradient(160deg,var(--teal-soft),transparent 78%)}
+  .visual-abu{background:linear-gradient(160deg,var(--amber-soft),transparent 78%)}
+  .visual-fatima{background:linear-gradient(160deg,var(--legal-soft),transparent 78%)}
+  .visual-sarafa{background:linear-gradient(160deg,var(--exchange-soft),transparent 78%)}
+  .visual-abdo{background:linear-gradient(160deg,var(--counsel-soft),transparent 78%)}
+  .pillars{margin-top:6px}
+  .pillars .beam{height:9px;border-radius:4px;background:var(--navy-2)}
+  .pillars .cols{display:flex;justify-content:space-between;padding:0 14px}
+  .pillars .cols i{display:block;width:16px;height:62px;background:repeating-linear-gradient(to right,var(--legal) 0 3px,transparent 3px 6px);opacity:.9}
+  .pillars .base{height:9px;border-radius:4px;background:var(--navy-2)}
+  .rates{display:grid;gap:8px;margin-top:2px}
+  .rates .r-row{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+  .rates .code{font-family:"Archivo",sans-serif;font-weight:800;font-size:13px;color:var(--exchange);direction:ltr;min-width:34px}
+  .rates .bar{height:8px;border-radius:4px;background:var(--surface-2);flex:1}
+  .rates .bar.short{flex:.55}
+  .arch{width:150px;height:94px;margin:2px auto 0;border:2.5px solid var(--counsel);border-bottom:none;border-radius:80px 80px 0 0;display:grid;place-items:center;background:var(--counsel-soft)}
+
+  /* phone mockup */
+  .phone{
+    width:196px;border:3px solid var(--navy);border-bottom:none;border-radius:30px 30px 0 0;
+    background:var(--surface);padding:16px 14px 0;box-shadow:0 -6px 30px rgba(13,36,54,.12);
+  }
+  .phone .notch{width:64px;height:6px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+  .phone .app-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .phone .app-logo{
+    width:34px;height:34px;border-radius:10px;background:var(--teal);color:#fff;flex:none;
+    display:grid;place-items:center;font-weight:800;font-size:17px;
+  }
+  .phone .app-head b{font-size:16px;line-height:1.25;display:block}
+  .phone .app-head small{color:var(--muted);font-size:11.5px;line-height:1.3;display:block}
+  .tender{
+    border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:9px;background:var(--surface);
+  }
+  .tender .t-line{height:8px;border-radius:4px;background:var(--surface-2);margin-bottom:7px}
+  .tender .t-line.short{width:58%}
+  .tender .t-meta{display:flex;justify-content:space-between;align-items:center}
+  .tender .pill{font-size:10.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:1px 9px;line-height:1.7}
+  .tender .days{font-size:11px;color:var(--amber);font-weight:700}
+
+  /* browser mockup */
+  .browser{
+    width:100%;max-width:400px;border:1.5px solid var(--line);border-bottom:none;
+    border-radius:16px 16px 0 0;background:var(--surface);overflow:hidden;
+    box-shadow:0 -6px 30px rgba(13,36,54,.10);
+  }
+  .browser-bar{
+    display:flex;align-items:center;gap:10px;padding:10px 14px;
+    background:var(--surface-2);border-bottom:1px solid var(--line);
+  }
+  .browser-bar .dots{display:flex;gap:6px;flex:none}
+  .browser-bar .dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+  .browser-bar .url{
+    font-family:"Archivo",sans-serif;font-size:12.5px;color:var(--muted);direction:ltr;
+    background:var(--surface);border-radius:8px;padding:3px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .browser-body{padding:18px 20px 22px}
+  .browser-body .b-kicker{font-size:12px;font-weight:700;color:var(--amber);margin:0 0 3px}
+  .browser-body .b-title{font-size:19px;font-weight:700;line-height:1.45;margin:0 0 12px}
+  .building{display:flex;align-items:flex-end;gap:7px;height:86px;margin-top:4px}
+  .building i{
+    display:block;flex:1;border-radius:5px 5px 0 0;
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 9px, var(--surface) 9px 13px),
+      repeating-linear-gradient(to right, transparent 0 9px, var(--surface) 9px 13px),
+      var(--navy-2);
+    opacity:.92;
+  }
+  .building i:nth-child(1){height:52%}
+  .building i:nth-child(2){height:100%;background-color:var(--amber)}
+  .building i:nth-child(3){height:74%}
+  .building i:nth-child(4){height:42%}
+
+  .card-body{padding:26px 28px 28px;display:flex;flex-direction:column;flex:1}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .badge{
+    font-size:13.5px;font-weight:700;border-radius:999px;padding:3px 13px;line-height:1.8;
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .badge-live{background:var(--teal-soft);color:var(--teal)}
+  .badge-live .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+  .badge-type{background:var(--surface-2);color:var(--muted)}
+  .card h3{font-size:26px;margin:0 0 4px;line-height:1.35}
+  .card h3 .latin{font-family:"Archivo",sans-serif}
+  .card .sub{color:var(--muted);font-weight:600;margin:0 0 12px;font-size:16px}
+  .card .desc{color:var(--muted);margin:0 0 18px}
+  .features{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:9px}
+  .features li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+  .features svg{flex:none;margin-top:6px;color:var(--teal)}
+  .card-abu .features svg{color:var(--amber)}
+  .card-fatima .features svg{color:var(--legal)}
+  .card-sarafa .features svg{color:var(--exchange)}
+  .card-abdo .features svg{color:var(--counsel)}
+  .card-foot{margin-top:auto}
+  .card-foot .btn{width:100%;justify-content:center}
+  .btn-amber{background:var(--amber);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-amber{color:#2a1c05} }
+  .btn-amber:hover{filter:brightness(1.07)}
+  .btn-legal{background:var(--legal);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-legal{color:#2a2005} }
+  .btn-legal:hover{filter:brightness(1.07)}
+  .btn-exchange{background:var(--exchange);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-exchange{color:#0a2238} }
+  .btn-exchange:hover{filter:brightness(1.07)}
+  .btn-counsel{background:var(--counsel);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-counsel{color:#33101f} }
+  .btn-counsel:hover{filter:brightness(1.07)}
+  .card-note{text-align:center;color:var(--muted);font-size:14px;margin:12px 0 0;direction:ltr;font-family:"Archivo","IBM Plex Sans Arabic",sans-serif}
+  .card-note.ar-note{direction:rtl;font-family:"IBM Plex Sans Arabic","Archivo",sans-serif}
+  html[dir="ltr"] .card-note.ar-note{direction:ltr;font-family:"Archivo",sans-serif}
+
+  /* ---------- demo models ---------- */
+  .demos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:1020px){ .demos{grid-template-columns:1fr 1fr} .demos .demo-card:last-child{grid-column:1/-1} }
+  @media (max-width:680px){ .demos{grid-template-columns:1fr} .demos .demo-card:last-child{grid-column:auto} }
+  .demo-card{
+    background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);
+    padding:24px;display:flex;flex-direction:column;
+    transition:border-color .15s ease;
+  }
+  .demo-card:hover{border-color:var(--teal)}
+  .demo-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .demo-card .ic{
+    width:50px;height:50px;border-radius:14px;display:grid;place-items:center;flex:none;
+    background:var(--teal-soft);color:var(--teal);
+  }
+  .demo-card:nth-child(2) .ic{background:var(--counsel-soft);color:var(--counsel)}
+  .demo-card:nth-child(3) .ic{background:var(--exchange-soft);color:var(--exchange)}
+  .demo-card:nth-child(4) .ic{background:var(--amber-soft);color:var(--amber)}
+  .demo-card:nth-child(5) .ic{background:var(--teal-soft);color:var(--teal)}
+  .demo-card:nth-child(6) .ic{background:var(--legal-soft);color:var(--legal)}
+  .demo-card:nth-child(7) .ic{background:var(--amber-soft);color:var(--amber)}
+  .badge-demo{
+    font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px;line-height:1.8;
+    background:var(--amber-soft);color:var(--amber);border:1px dashed var(--amber);
+    display:inline-flex;align-items:center;gap:7px;flex:none;
+  }
+  .demo-card h3{font-size:21px;margin:0 0 6px;line-height:1.4}
+  .demo-card h3 .latin{font-family:"Archivo",sans-serif}
+  .demo-card .desc{color:var(--muted);margin:0 0 20px;font-size:16px}
+  .demo-foot{margin-top:auto}
+  .demo-link{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;
+    color:var(--teal);min-height:44px;padding:8px 2px;font-size:16px;
+  }
+  .demo-link:hover{text-decoration:underline;text-underline-offset:4px}
+  html[dir="rtl"] .demo-link svg{transform:scaleX(-1)}
+  .demo-url{
+    display:block;color:var(--muted);font-size:13px;direction:ltr;text-align:start;
+    font-family:"Archivo",sans-serif;word-break:break-all;
+  }
+
+  /* ---------- services ---------- */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:860px){ .services{grid-template-columns:1fr} }
+  .service{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+  }
+  .service .ic{
+    width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;
+    background:var(--teal-soft);color:var(--teal);
+  }
+  .service:nth-child(2) .ic{background:var(--amber-soft);color:var(--amber)}
+  .service h3{margin:0 0 8px;font-size:20px}
+  .service p{margin:0;color:var(--muted);font-size:16px}
+
+  /* ---------- process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
+  @media (max-width:860px){ .steps{grid-template-columns:1fr 1fr} }
+  @media (max-width:480px){ .steps{grid-template-columns:1fr} }
+  .step{padding:22px 4px 0;border-top:3px solid var(--line)}
+  .step .num{
+    font-family:"Archivo",sans-serif;font-weight:800;font-size:15px;color:var(--teal);
+    display:block;margin-bottom:8px;letter-spacing:.06em;
+  }
+  .step h3{margin:0 0 6px;font-size:18.5px}
+  .step p{margin:0;color:var(--muted);font-size:15.5px}
+
+  /* ---------- closing ---------- */
+  .closing{
+    background:var(--navy);color:#eaf2f8;border-radius:26px;
+    padding:46px 34px;text-align:center;margin:26px 0 10px;box-shadow:var(--shadow);
+  }
+  .closing h2{font-size:clamp(25px,4.5vw,34px);margin:0 0 12px;line-height:1.4}
+  .closing p{color:#b9cfdd;margin:0 auto 28px;max-width:36em}
+  .closing .hero-cta{justify-content:center;margin-top:0}
+  .closing .btn-ghost{background:transparent;border-color:rgba(255,255,255,.35);color:#eaf2f8}
+  .closing .btn-ghost:hover{border-color:#9fd8c9;color:#9fd8c9}
+  .closing .btn-primary{background:#2bb79b;color:#06231d}
+
+  footer{padding:30px 0 40px;color:var(--muted);font-size:15px}
+  .foot-in{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px}
+  .foot-in .latin{font-family:"Archivo",sans-serif;font-weight:700;color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="ريم محمد">
+      <span class="mark" aria-hidden="true">RM</span>
+      <span class="name" data-ar="ريم محمد" data-en="Reem Mohammed">ريم محمد</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work" data-ar="أعمالي" data-en="My work">أعمالي</a>
+      <a href="#demos" data-ar="نماذج تجريبية" data-en="Demo models">نماذج تجريبية</a>
+      <a href="#services" data-ar="خدماتي" data-en="Services">خدماتي</a>
+      <a href="#process" data-ar="طريقة العمل" data-en="Process">طريقة العمل</a>
+      <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="role"><span class="dot" aria-hidden="true"></span><span data-ar="مطوّرة مواقع وتطبيقات أندرويد" data-en="Website &amp; Android app developer">مطوّرة مواقع وتطبيقات أندرويد</span></span>
+        <h1 data-ar="ريم محمد" data-en="Reem Mohammed">ريم محمد</h1>
+        <p class="tagline" data-ar="أبني مواقع وتطبيقات حقيقية، منشورة وتعمل الآن." data-en="I build real websites and apps — published and running now.">أبني مواقع وتطبيقات حقيقية، منشورة وتعمل الآن.</p>
+        <p class="intro" data-ar="هذا معرض أعمالي الفعلية: تطبيق أندرويد لإعلانات المناقصات في السودان، وموقع شركة هندسية في الخرطوم، وتصميم موقع ثنائي اللغة لمكتب استشارات قانونية في دبي، وتصميم موقع صرافة وتحويل أموال، ونموذج عرض لموقع استشارات زوجية وأسرية. جرّب كل عمل بنفسك من الروابط." data-en="This is a portfolio of my actual work: an Android app for tender announcements in Sudan, a website for an engineering company in Khartoum, a bilingual website design for a legal consultancy in Dubai, a currency-exchange website design, and a presentation demo for a marital &amp; family counselling website. Try each one yourself from the links.">هذا معرض أعمالي الفعلية: تطبيق أندرويد لإعلانات المناقصات في السودان، وموقع شركة هندسية في الخرطوم، وتصميم موقع ثنائي اللغة لمكتب استشارات قانونية في دبي، وتصميم موقع صرافة وتحويل أموال، ونموذج عرض لموقع استشارات زوجية وأسرية. جرّب كل عمل بنفسك من الروابط.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#work"><span data-ar="شاهد الأعمال" data-en="See the work">شاهد الأعمال</span><span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="#services"><span data-ar="ماذا أقدّم؟" data-en="What I offer">ماذا أقدّم؟</span></a>
+        </div>
+      </div>
+
+      <aside class="live-panel" aria-label="Live work summary">
+        <h2 data-ar="أعمال منشورة" data-en="Published work">أعمال منشورة</h2>
+        <p class="count">5</p>
+        <p class="count-label" data-ar="خمسة أعمال حقيقية متاحة الآن للتصفح والتجربة" data-en="Five real projects, available to browse and try now">خمسة أعمال حقيقية متاحة الآن للتصفح والتجربة</p>
+        <a class="live-row" href="#forsa">
+          <span class="ic" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#9fd8c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><line x1="11" y1="18.5" x2="13" y2="18.5"/></svg>
+          </span>
+          <span>
+            <b data-ar="فرصة · Forsa" data-en="Forsa">فرصة · Forsa</b>
+            <small data-ar="تطبيق أندرويد — مناقصات السودان" data-en="Android app — Sudan tenders">تطبيق أندرويد — مناقصات السودان</small>
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+        <a class="live-row" href="#abufaris">
+          <span class="ic" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#f2c879" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+          </span>
+          <span>
+            <b data-ar="شركة أبو فارس الهندسية" data-en="Abu Faris Engineering">شركة أبو فارس الهندسية</b>
+            <small data-ar="موقع مباشر — شركة إنشاءات بالخرطوم" data-en="Live website — Khartoum construction company">موقع مباشر — شركة إنشاءات بالخرطوم</small>
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+        <a class="live-row" href="#fatima">
+          <span class="ic" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#e3c87e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 21h8M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.5 3.5 0 0 0 5 0L5 6zM19 6l-2.5 6a3.5 3.5 0 0 0 5 0L19 6z"/></svg>
+          </span>
+          <span>
+            <b data-ar="فاطمة للاستشارات القانونية" data-en="Fatima Legal Consultancy">فاطمة للاستشارات القانونية</b>
+            <small data-ar="تصميم موقع ثنائي اللغة — مكتب قانوني في دبي" data-en="Bilingual website design — Dubai legal consultancy">تصميم موقع ثنائي اللغة — مكتب قانوني في دبي</small>
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+        <a class="live-row" href="#sarafa">
+          <span class="ic" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#8fc1ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13m0 0l-3.5-3.5M17 7l-3.5 3.5"/><path d="M20 17H7m0 0l3.5-3.5M7 17l3.5 3.5"/></svg>
+          </span>
+          <span>
+            <b data-ar="صرافة الواحة" data-en="Al-Waha Exchange">صرافة الواحة</b>
+            <small data-ar="تصميم موقع صرافة وتحويل أموال" data-en="Currency exchange website design">تصميم موقع صرافة وتحويل أموال</small>
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+        <a class="live-row" href="#abdo">
+          <span class="ic" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#eba9c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.8c0 5.7-8 10.7-8 10.7z"/></svg>
+          </span>
+          <span>
+            <b data-ar="الشيخ عبده الأزهري" data-en="Sheikh Abdo Al-Azhari">الشيخ عبده الأزهري</b>
+            <small data-ar="نموذج عرض — استشارات زوجية وأسرية" data-en="Presentation demo — marital &amp; family counselling">نموذج عرض — استشارات زوجية وأسرية</small>
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </aside>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section id="work" aria-labelledby="work-title">
+    <div class="sec-head">
+      <h2 id="work-title" data-ar="أعمالي الحقيقية" data-en="My real work">أعمالي الحقيقية</h2>
+      <p data-ar="خمسة أعمال حقيقية يمكنك فتحها وتجربتها الآن من الروابط أسفل كل بطاقة." data-en="Five real pieces of work you can open and try right now from the links under each card.">خمسة أعمال حقيقية يمكنك فتحها وتجربتها الآن من الروابط أسفل كل بطاقة.</p>
+    </div>
+
+    <div class="projects">
+
+      <!-- FORSA -->
+      <article class="card" id="forsa">
+        <div class="card-visual visual-forsa" aria-hidden="true">
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="app-head">
+              <span class="app-logo">ف</span>
+              <span>
+                <b>فرصة · Forsa</b>
+                <small data-ar="مناقصات السودان" data-en="Sudan tenders">مناقصات السودان</small>
+              </span>
+            </div>
+            <div class="tender">
+              <div class="t-line"></div><div class="t-line short"></div>
+              <div class="t-meta"><span class="pill" data-ar="مناقصة مفتوحة" data-en="Open tender">مناقصة مفتوحة</span><span class="days" data-ar="الموعد النهائي قريب" data-en="Deadline soon">الموعد النهائي قريب</span></div>
+            </div>
+            <div class="tender">
+              <div class="t-line"></div><div class="t-line short"></div>
+              <div class="t-meta"><span class="pill" data-ar="مناقصة مفتوحة" data-en="Open tender">مناقصة مفتوحة</span><span class="days" data-ar="تفاصيل كاملة" data-en="Full details">تفاصيل كاملة</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="badges">
+            <span class="badge badge-live"><span class="dot" aria-hidden="true"></span><span data-ar="متاح للتحميل الآن" data-en="Available to download now">متاح للتحميل الآن</span></span>
+            <span class="badge badge-type" data-ar="تطبيق أندرويد" data-en="Android app">تطبيق أندرويد</span>
+          </div>
+          <h3 data-ar="فرصة · Forsa" data-en="Forsa">فرصة · Forsa</h3>
+          <p class="sub" data-ar="تطبيق إعلانات المناقصات في السودان" data-en="Tender announcements app for Sudan">تطبيق إعلانات المناقصات في السودان</p>
+          <p class="desc" data-ar="تطبيق أندرويد حقيقي يجمع إعلانات المناقصات في السودان في مكان واحد، حتى لا تفوت الشركات والمقاولين أي فرصة عمل." data-en="A real Android app that gathers tender announcements in Sudan in one place, so companies and contractors never miss a business opportunity.">تطبيق أندرويد حقيقي يجمع إعلانات المناقصات في السودان في مكان واحد، حتى لا تفوت الشركات والمقاولين أي فرصة عمل.</p>
+          <ul class="features">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="تصفّح إعلانات المناقصات المتاحة" data-en="Browse available tender announcements">تصفّح إعلانات المناقصات المتاحة</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="تفاصيل كل مناقصة وشروطها" data-en="Full details and terms for every tender">تفاصيل كل مناقصة وشروطها</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="المواعيد النهائية للتقديم بوضوح" data-en="Submission deadlines shown clearly">المواعيد النهائية للتقديم بوضوح</span></li>
+          </ul>
+          <div class="card-foot">
+            <a class="btn btn-primary" href="https://bnjozf3-dot.github.io/forsa-releases/apk/Forsa.apk" download>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 19h16"/></svg>
+              <span data-ar="تحميل التطبيق — Android APK" data-en="Download the app — Android APK">تحميل التطبيق — Android APK</span>
+            </a>
+            <p class="card-note ar-note" data-ar="ملف APK مباشر لأجهزة أندرويد" data-en="Direct APK file for Android devices">ملف APK مباشر لأجهزة أندرويد</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ABU FARIS -->
+      <article class="card card-abu" id="abufaris">
+        <div class="card-visual visual-abu" aria-hidden="true">
+          <div class="browser">
+            <div class="browser-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="url">abufarisengineering.com</span>
+            </div>
+            <div class="browser-body">
+              <p class="b-kicker" data-ar="تأسست 2013 · الخرطوم" data-en="Founded 2013 · Khartoum">تأسست 2013 · الخرطوم</p>
+              <p class="b-title" data-ar="شركة أبو فارس الهندسية — تصميم وتنفيذ وتشطيب" data-en="Abu Faris Engineering — design, build &amp; finishing">شركة أبو فارس الهندسية — تصميم وتنفيذ وتشطيب</p>
+              <div class="building"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="badges">
+            <span class="badge badge-live"><span class="dot" aria-hidden="true"></span><span data-ar="موقع مباشر الآن" data-en="Live website now">موقع مباشر الآن</span></span>
+            <span class="badge badge-type" data-ar="موقع شركة" data-en="Company website">موقع شركة</span>
+          </div>
+          <h3 data-ar="شركة أبو فارس الهندسية" data-en="Abu Faris Engineering">شركة أبو فارس الهندسية</h3>
+          <p class="sub" data-ar="موقع شركة إنشاءات وهندسة في الخرطوم" data-en="Website for a Khartoum construction &amp; engineering company">موقع شركة إنشاءات وهندسة في الخرطوم</p>
+          <p class="desc" data-ar="موقع كامل لشركة هندسية تأسست عام 2013، يعرض خدماتها وأعمالها ويتيح للعميل تقدير تكلفة مشروعه فوراً قبل أن يبدأ." data-en="A complete website for an engineering company founded in 2013 — presenting its services and projects, and letting clients estimate their project cost instantly before they start.">موقع كامل لشركة هندسية تأسست عام 2013، يعرض خدماتها وأعمالها ويتيح للعميل تقدير تكلفة مشروعه فوراً قبل أن يبدأ.</p>
+          <ul class="features">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="التصميم المعماري والإنشائي، الإنشاء، التشطيب والتسليم مفتاح" data-en="Architectural &amp; structural design, construction, finishing and turnkey delivery">التصميم المعماري والإنشائي، الإنشاء، التشطيب والتسليم مفتاح</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="حاسبة تقدير فورية: المساحة وعدد الطوابق والأعمدة" data-en="Instant cost-estimate calculator: area, floors and columns">حاسبة تقدير فورية: المساحة وعدد الطوابق والأعمدة</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="معرض مشاريع، مناطق العمل، ومقالات هندسية" data-en="Project gallery, service areas and engineering articles">معرض مشاريع، مناطق العمل، ومقالات هندسية</span></li>
+          </ul>
+          <div class="card-foot">
+            <a class="btn btn-amber" href="https://abufarisengineering.com" target="_blank" rel="noopener">
+              <span data-ar="زيارة الموقع المباشر" data-en="Visit the live website">زيارة الموقع المباشر</span>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+            <p class="card-note">abufarisengineering.com</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- FATIMA LEGAL -->
+      <article class="card card-fatima" id="fatima">
+        <div class="card-visual visual-fatima" aria-hidden="true">
+          <div class="browser">
+            <div class="browser-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="url">fatima-legal-demo.bnjozf3.workers.dev</span>
+            </div>
+            <div class="browser-body">
+              <p class="b-kicker" style="color:var(--legal)" data-ar="برج آيريس باي · دبي" data-en="Iris Bay Tower · Dubai">برج آيريس باي · دبي</p>
+              <p class="b-title" data-ar="فاطمة للاستشارات القانونية — نقرأ الملف كاملاً" data-en="Fatima Legal Consultancy — we read the whole file">فاطمة للاستشارات القانونية — نقرأ الملف كاملاً</p>
+              <div class="pillars"><div class="beam"></div><div class="cols"><i></i><i></i><i></i><i></i></div><div class="base"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="badges">
+            <span class="badge badge-live"><span class="dot" aria-hidden="true"></span><span data-ar="متاح للتصفح الآن" data-en="Available to browse now">متاح للتصفح الآن</span></span>
+            <span class="badge badge-type" data-ar="موقع ثنائي اللغة · عربي / English" data-en="Bilingual website · Arabic / English">موقع ثنائي اللغة · عربي / English</span>
+          </div>
+          <h3 data-ar="فاطمة للاستشارات القانونية" data-en="Fatima Legal Consultancy">فاطمة للاستشارات القانونية</h3>
+          <p class="sub" data-ar="تصميم موقع مكتب استشارات قانونية في دبي" data-en="Website design for a legal consultancy in Dubai">تصميم موقع مكتب استشارات قانونية في دبي</p>
+          <p class="desc" data-ar="تصميم موقع ثنائي اللغة بالعربية والإنجليزية لمكتب استشارات قانونية في برج آيريس باي بدبي، يعرض أنشطته المرخّصة وطريقة عمله على ملفات الشركات والأفراد." data-en="A bilingual Arabic/English website design for a legal consultancy at Iris Bay Tower in Dubai, presenting its licensed activities and how it works on company and individual files.">تصميم موقع ثنائي اللغة بالعربية والإنجليزية لمكتب استشارات قانونية في برج آيريس باي بدبي، يعرض أنشطته المرخّصة وطريقة عمله على ملفات الشركات والأفراد.</p>
+          <ul class="features">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="سبعة أنشطة مرخّصة: استشارات، وثائق قانونية، وخدمات شركات" data-en="Seven licensed activities: advice, legal documents and corporate services">سبعة أنشطة مرخّصة: استشارات، وثائق قانونية، وخدمات شركات</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="العقود، الملكية الفكرية وتسجيل العلامات التجارية" data-en="Contracts, intellectual property and trademark registration">العقود، الملكية الفكرية وتسجيل العلامات التجارية</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="العمل والتوافق، خطوات بدء العمل، وبيانات التواصل" data-en="Labour and compliance, how-we-work steps and contact details">العمل والتوافق، خطوات بدء العمل، وبيانات التواصل</span></li>
+          </ul>
+          <div class="card-foot">
+            <a class="btn btn-legal" href="https://fatima-legal-demo.bnjozf3.workers.dev/en/" target="_blank" rel="noopener">
+              <span data-ar="تصفّح الموقع" data-en="Browse the website">تصفّح الموقع</span>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+            <p class="card-note ar-note" data-ar="الرابط يفتح النسخة الإنجليزية، والعربية متاحة من الموقع نفسه" data-en="Opens the English version; Arabic is available on the site">الرابط يفتح النسخة الإنجليزية، والعربية متاحة من الموقع نفسه</p>
+          </div>
+        </div>
+      </article>
+
+
+      <!-- SARAFA -->
+      <article class="card card-sarafa" id="sarafa">
+        <div class="card-visual visual-sarafa" aria-hidden="true">
+          <div class="browser">
+            <div class="browser-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="url">sarafa-demo.pages.dev</span>
+            </div>
+            <div class="browser-body">
+              <p class="b-kicker" style="color:var(--exchange)" data-ar="لوحة أسعار استرشادية يومية" data-en="Daily indicative rates board">لوحة أسعار استرشادية يومية</p>
+              <p class="b-title" data-ar="صرافة الواحة — صرافة وتحويل أموال" data-en="Al-Waha Exchange — currency &amp; transfers">صرافة الواحة — صرافة وتحويل أموال</p>
+              <div class="rates">
+                <div class="r-row"><span class="code">USD</span><span class="bar"></span><span class="bar short"></span></div>
+                <div class="r-row"><span class="code">SAR</span><span class="bar"></span><span class="bar short"></span></div>
+                <div class="r-row"><span class="code">AED</span><span class="bar"></span><span class="bar short"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="badges">
+            <span class="badge badge-live"><span class="dot" aria-hidden="true"></span><span data-ar="متاح للتصفح الآن" data-en="Available to browse now">متاح للتصفح الآن</span></span>
+            <span class="badge badge-type" data-ar="تصميم موقع صرافة وتحويلات" data-en="Currency exchange website design">تصميم موقع صرافة وتحويلات</span>
+          </div>
+          <h3 data-ar="صرافة الواحة" data-en="Al-Waha Exchange">صرافة الواحة</h3>
+          <p class="sub" data-ar="تصميم موقع صرافة وتحويل أموال" data-en="Currency exchange &amp; money transfer website design">تصميم موقع صرافة وتحويل أموال</p>
+          <p class="desc" data-ar="تصميم موقع لشركة صرافة وتحويل أموال: لوحة أسعار يومية استرشادية، شراء وبيع العملات، تحويلات داخلية وخارجية، وحاسبة تحويل إلى الجنيه السوداني. الأسعار والترخيص المعروضة في الموقع بيانات توضيحية مؤقتة." data-en="A website design for a currency exchange and money transfer company: a daily indicative rates board, currency buy and sell, local and international transfers, and a conversion calculator to Sudanese pounds. The rates and licence shown on the site are placeholder figures.">تصميم موقع لشركة صرافة وتحويل أموال: لوحة أسعار يومية استرشادية، شراء وبيع العملات، تحويلات داخلية وخارجية، وحاسبة تحويل إلى الجنيه السوداني. الأسعار والترخيص المعروضة في الموقع بيانات توضيحية مؤقتة.</p>
+          <ul class="features">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="لوحة أسعار يومية استرشادية لشراء وبيع العملات" data-en="Daily indicative board for currency buy and sell rates">لوحة أسعار يومية استرشادية لشراء وبيع العملات</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="تحويلات داخلية وخارجية وباقات سفر" data-en="Local and international transfers, plus travel packages">تحويلات داخلية وخارجية وباقات سفر</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="حاسبة تحويل فورية إلى الجنيه السوداني، وفروع في الخرطوم وأم درمان وبحري" data-en="Instant conversion calculator to Sudanese pounds, with branches in Khartoum, Omdurman and Bahri">حاسبة تحويل فورية إلى الجنيه السوداني، وفروع في الخرطوم وأم درمان وبحري</span></li>
+          </ul>
+          <div class="card-foot">
+            <a class="btn btn-exchange" href="https://sarafa-demo.pages.dev" target="_blank" rel="noopener">
+              <span data-ar="تصفّح الموقع" data-en="Browse the website">تصفّح الموقع</span>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+            <p class="card-note">sarafa-demo.pages.dev</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ABDO -->
+      <article class="card card-abdo" id="abdo">
+        <div class="card-visual visual-abdo" aria-hidden="true">
+          <div class="browser">
+            <div class="browser-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="url">abdo-demo.pages.dev</span>
+            </div>
+            <div class="browser-body">
+              <p class="b-kicker" style="color:var(--counsel)" data-ar="الشيخ زايد · الجيزة" data-en="Sheikh Zayed · Giza">الشيخ زايد · الجيزة</p>
+              <p class="b-title" data-ar="الشيخ عبده الأزهري — استشارات زوجية وأسرية" data-en="Sheikh Abdo Al-Azhari — marital &amp; family counselling">الشيخ عبده الأزهري — استشارات زوجية وأسرية</p>
+              <div class="arch">
+                <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="var(--counsel)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.8c0 5.7-8 10.7-8 10.7z"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="badges">
+            <span class="badge badge-live"><span class="dot" aria-hidden="true"></span><span data-ar="متاح للتصفح الآن" data-en="Available to browse now">متاح للتصفح الآن</span></span>
+            <span class="badge badge-type" data-ar="نموذج عرض غير رسمي" data-en="Unofficial presentation demo">نموذج عرض غير رسمي</span>
+          </div>
+          <h3 data-ar="الشيخ عبده الأزهري" data-en="Sheikh Abdo Al-Azhari">الشيخ عبده الأزهري</h3>
+          <p class="sub" data-ar="تصميم موقع استشارات زوجية وأسرية — الشيخ زايد، الجيزة" data-en="Marital &amp; family counselling website design — Sheikh Zayed, Giza">تصميم موقع استشارات زوجية وأسرية — الشيخ زايد، الجيزة</p>
+          <p class="desc" data-ar="نموذج عرض غير رسمي أُعدّ للعرض التقديمي، وليس الموقع الرسمي للشيخ: تصميم موقع للاستشارات الزوجية والأسرية والإعداد قبل الزواج، مع خطوات حجز عبر واتساب فقط وأسئلة شائعة." data-en="An unofficial demo prepared for presentation — not Sheikh Abdo's official website: a design for marital and family counselling and pre-marriage preparation, with WhatsApp-only booking steps and an FAQ.">نموذج عرض غير رسمي أُعدّ للعرض التقديمي، وليس الموقع الرسمي للشيخ: تصميم موقع للاستشارات الزوجية والأسرية والإعداد قبل الزواج، مع خطوات حجز عبر واتساب فقط وأسئلة شائعة.</p>
+          <ul class="features">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="استشارات زوجية وأسرية وإعداد قبل الزواج" data-en="Marital and family counselling, plus pre-marriage preparation">استشارات زوجية وأسرية وإعداد قبل الزواج</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="حجز عبر واتساب فقط بخطوات واضحة" data-en="WhatsApp-only booking, in clear steps">حجز عبر واتساب فقط بخطوات واضحة</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="أسئلة شائعة وإجاباتها" data-en="Frequently asked questions, answered">أسئلة شائعة وإجاباتها</span></li>
+          </ul>
+          <div class="card-foot">
+            <a class="btn btn-counsel" href="https://abdo-demo.pages.dev/" target="_blank" rel="noopener">
+              <span data-ar="تصفّح نموذج العرض" data-en="Browse the demo">تصفّح نموذج العرض</span>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+            <p class="card-note">abdo-demo.pages.dev</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- DEMO MODELS -->
+  <section id="demos" aria-labelledby="demos-title">
+    <div class="sec-head">
+      <h2 id="demos-title" data-ar="نماذج تجريبية" data-en="Demo models">نماذج تجريبية</h2>
+      <p data-ar="نماذج أعددتها لعرض التصميم وتجربة الاستخدام على أنشطة حقيقية — ليست المواقع الرسمية لهذه الأنشطة. افتح أي نموذج وجرّبه بنفسك." data-en="Models I prepared to show design and user experience for real businesses — these are not the businesses' official websites. Open any model and try it yourself.">نماذج أعددتها لعرض التصميم وتجربة الاستخدام على أنشطة حقيقية — ليست المواقع الرسمية لهذه الأنشطة. افتح أي نموذج وجرّبه بنفسك.</p>
+    </div>
+
+    <div class="demos">
+
+      <article class="demo-card">
+        <div class="demo-top">
+          <span class="ic" aria-hidden="true">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3z"/><path d="M5 18v2M19 18v2"/></svg>
+          </span>
+          <span class="badge-demo" data-ar="نموذج تجريبي" data-en="Demo model">نموذج تجريبي</span>
+        </div>
+        <h3 data-ar="أبيات الغربية للأثاث" data-en="Abyat Al-Gharbia Furniture">أبيات الغربية للأثاث</h3>
+        <p class="desc" data-ar="متجر أثاث في جدة." data-en="A furniture store in Jeddah.">متجر أثاث في جدة.</p>
+        <div class="demo-foot">
+          <a class="demo-link" href="https://wazifne-oss.github.io/abyat-demo/" target="_blank" rel="noopener">
+            <span data-ar="فتح النموذج التجريبي" data-en="Open the demo model">فتح النموذج التجريبي</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <span class="demo-url">wazifne-oss.github.io/abyat-demo</span>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="demo-top">
+          <span class="ic" aria-hidden="true">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v3h4V3"/><path d="M8 10a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9z"/><path d="M8 14h8"/></svg>
+          </span>
+          <span class="badge-demo" data-ar="نموذج تجريبي" data-en="Demo model">نموذج تجريبي</span>
+        </div>
+        <h3 data-ar="أم التومات" data-en="Um Al-Tomat">أم التومات</h3>
+        <p class="desc" data-ar="عطور وبخور وخدمات عرائس في أبوظبي." data-en="Perfumes, bukhoor and bridal services in Abu Dhabi.">عطور وبخور وخدمات عرائس في أبوظبي.</p>
+        <div class="demo-foot">
+          <a class="demo-link" href="https://wazifne-oss.github.io/um-altomat/" target="_blank" rel="noopener">
+            <span data-ar="فتح النموذج التجريبي" data-en="Open the demo model">فتح النموذج التجريبي</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <span class="demo-url">wazifne-oss.github.io/um-altomat</span>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="demo-top">
+          <span class="ic" aria-hidden="true">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5c-1.2-1.4-3-2-4.8-1.7C4.9 4.2 3.5 6 3.7 8.4c.1 1.9.9 3.4 1.4 5.2.4 1.6.7 3.4 1 5 .2 1.2 1.7 1.4 2.2.3.6-1.3 1-3.2 3.7-3.2s3.1 1.9 3.7 3.2c.5 1.1 2 .9 2.2-.3.3-1.6.6-3.4 1-5 .5-1.8 1.3-3.3 1.4-5.2.2-2.4-1.2-4.2-3.5-4.6-1.8-.3-3.6.3-4.8 1.7z"/></svg>
+          </span>
+          <span class="badge-demo" data-ar="نموذج تجريبي" data-en="Demo model">نموذج تجريبي</span>
+        </div>
+        <h3 data-ar="عيادة إليجانت لطب الأسنان" data-en="Elegant Dental Clinic">عيادة إليجانت لطب الأسنان</h3>
+        <p class="desc" data-ar="عيادة أسنان بحجز واتساب والأسعار معروضة." data-en="A dental clinic with WhatsApp booking and prices shown.">عيادة أسنان بحجز واتساب والأسعار معروضة.</p>
+        <div class="demo-foot">
+          <a class="demo-link" href="https://wazifne-oss.github.io/elegant-dental-demo/" target="_blank" rel="noopener">
+            <span data-ar="فتح النموذج التجريبي" data-en="Open the demo model">فتح النموذج التجريبي</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <span class="demo-url">wazifne-oss.github.io/elegant-dental-demo</span>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="demo-top">
+          <span class="ic" aria-hidden="true">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a2 2 0 0 0 2 2v9M6 3v4M10 3v4M8 3v9"/><path d="M18 3c-1.7 1.2-2.5 3.2-2.5 5.5 0 2 .8 3.5 2.5 3.5v9"/></svg>
+          </span>
+          <span class="badge-demo" data-ar="نموذج تجريبي" data-en="Demo model">نموذج تجريبي</span>
+        </div>
+        <h3><span class="latin" data-ar="Sip n Bite Cafeteria" data-en="Sip n Bite Cafeteria">Sip n Bite Cafeteria</span></h3>
+        <p class="desc" data-ar="مطعم سريلانكي في عجمان، بطلب واتساب." data-en="A Sri Lankan restaurant in Ajman, with WhatsApp ordering.">مطعم سريلانكي في عجمان، بطلب واتساب.</p>
+        <div class="demo-foot">
+          <a class="demo-link" href="https://wazifne-oss.github.io/sip-n-bite-demo/" target="_blank" rel="noopener">
+            <span data-ar="فتح النموذج التجريبي" data-en="Open the demo model">فتح النموذج التجريبي</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <span class="demo-url">wazifne-oss.github.io/sip-n-bite-demo</span>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="demo-top">
+          <span class="ic" aria-hidden="true">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7v10M4 9.5v5M17 7v10M20 9.5v5M7 12h10"/></svg>
+          </span>
+          <span class="badge-demo" data-ar="نموذج تجريبي" data-en="Demo model">نموذج تجريبي</span>
+        </div>
+        <h3 data-ar="متجر زين سبورت" data-en="Zayn Sports Store">متجر زين سبورت</h3>
+        <p class="desc" data-ar="مستلزمات رياضية في أم درمان." data-en="Sports supplies in Omdurman.">مستلزمات رياضية في أم درمان.</p>
+        <div class="demo-foot">
+          <a class="demo-link" href="https://wazifne-oss.github.io/zayn-sports-demo/" target="_blank" rel="noopener">
+            <span data-ar="فتح النموذج التجريبي" data-en="Open the demo model">فتح النموذج التجريبي</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <span class="demo-url">wazifne-oss.github.io/zayn-sports-demo</span>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="demo-top">
+          <span class="ic" aria-hidden="true">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l6-4v17M10 21V11l6 3v7M16 21h4v-6l-4-2"/><path d="M2 21h20"/></svg>
+          </span>
+          <span class="badge-demo" data-ar="نموذج تجريبي" data-en="Demo model">نموذج تجريبي</span>
+        </div>
+        <h3 data-ar="بنيان" data-en="Binyan">بنيان</h3>
+        <p class="desc" data-ar="منصة مواد بناء ومقاولين في الإمارات." data-en="A building-materials and contractors platform in the UAE.">منصة مواد بناء ومقاولين في الإمارات.</p>
+        <div class="demo-foot">
+          <a class="demo-link" href="https://wazifne-oss.github.io/binyan-demo/" target="_blank" rel="noopener">
+            <span data-ar="فتح النموذج التجريبي" data-en="Open the demo model">فتح النموذج التجريبي</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <span class="demo-url">wazifne-oss.github.io/binyan-demo</span>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="demo-top">
+          <span class="ic" aria-hidden="true">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M6 21V10l6-5 6 5v11"/><path d="M10 21v-5h4v5M6 10h12"/></svg>
+          </span>
+          <span class="badge-demo" data-ar="نموذج تجريبي" data-en="Demo model">نموذج تجريبي</span>
+        </div>
+        <h3 data-ar="أعمال الكنزي للهندسة والإنشاءات" data-en="Alkanzy Engineering &amp; Construction">أعمال الكنزي للهندسة والإنشاءات</h3>
+        <p class="desc" data-ar="شركة هندسة وإنشاءات." data-en="An engineering and construction company.">شركة هندسة وإنشاءات.</p>
+        <div class="demo-foot">
+          <a class="demo-link" href="https://wazifne-oss.github.io/alkanzy-demo/" target="_blank" rel="noopener">
+            <span data-ar="فتح النموذج التجريبي" data-en="Open the demo model">فتح النموذج التجريبي</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <span class="demo-url">wazifne-oss.github.io/alkanzy-demo</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" aria-labelledby="services-title">
+    <div class="sec-head">
+      <h2 id="services-title" data-ar="ماذا أبني لك؟" data-en="What I can build for you">ماذا أبني لك؟</h2>
+      <p data-ar="نفس نوع الأعمال المعروضة أعلاه — منتج حقيقي منشور يصل إلى عملائك، لا مجرد تصميم على الورق." data-en="The same kind of work shown above — a real, published product that reaches your customers, not just a design on paper.">نفس نوع الأعمال المعروضة أعلاه — منتج حقيقي منشور يصل إلى عملائك، لا مجرد تصميم على الورق.</p>
+    </div>
+    <div class="services">
+      <div class="service">
+        <span class="ic" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        </span>
+        <h3 data-ar="مواقع شركات وأعمال" data-en="Business websites">مواقع شركات وأعمال</h3>
+        <p data-ar="موقع احترافي يعرض خدماتك ومشاريعك ويحوّل الزائر إلى عميل — مثل موقع أبو فارس الهندسية." data-en="A professional website that presents your services and projects and turns visitors into clients — like the Abu Faris Engineering site.">موقع احترافي يعرض خدماتك ومشاريعك ويحوّل الزائر إلى عميل — مثل موقع أبو فارس الهندسية.</p>
+      </div>
+      <div class="service">
+        <span class="ic" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><line x1="11" y1="18.5" x2="13" y2="18.5"/></svg>
+        </span>
+        <h3 data-ar="تطبيقات أندرويد" data-en="Android apps">تطبيقات أندرويد</h3>
+        <p data-ar="تطبيق يصل إلى هاتف عميلك مباشرة ويقدّم خدمتك في أي وقت — مثل تطبيق فرصة للمناقصات." data-en="An app that reaches your customer's phone directly and delivers your service anytime — like the Forsa tenders app.">تطبيق يصل إلى هاتف عميلك مباشرة ويقدّم خدمتك في أي وقت — مثل تطبيق فرصة للمناقصات.</p>
+      </div>
+      <div class="service">
+        <span class="ic" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2.5"/><line x1="8" y1="7" x2="16" y2="7"/><circle cx="8.5" cy="12" r=".6" fill="currentColor"/><circle cx="12" cy="12" r=".6" fill="currentColor"/><circle cx="15.5" cy="12" r=".6" fill="currentColor"/><circle cx="8.5" cy="16" r=".6" fill="currentColor"/><circle cx="12" cy="16" r=".6" fill="currentColor"/><circle cx="15.5" cy="16" r=".6" fill="currentColor"/></svg>
+        </span>
+        <h3 data-ar="أدوات تفاعلية" data-en="Interactive tools">أدوات تفاعلية</h3>
+        <p data-ar="حاسبات تقدير ونماذج ذكية داخل موقعك تجيب عميلك فوراً — مثل حاسبة تكلفة البناء في موقع أبو فارس." data-en="Estimate calculators and smart forms inside your website that answer your client instantly — like the building-cost calculator on the Abu Faris site.">حاسبات تقدير ونماذج ذكية داخل موقعك تجيب عميلك فوراً — مثل حاسبة تكلفة البناء في موقع أبو فارس.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" aria-labelledby="process-title">
+    <div class="sec-head">
+      <h2 id="process-title" data-ar="طريقة العمل" data-en="How I work">طريقة العمل</h2>
+      <p data-ar="من الفكرة إلى منتج منشور يعمل أمام جمهورك." data-en="From idea to a published product working in front of your audience.">من الفكرة إلى منتج منشور يعمل أمام جمهورك.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01</span>
+        <h3 data-ar="فهم الاحتياج" data-en="Understand the need">فهم الاحتياج</h3>
+        <p data-ar="نحدد ماذا تريد أن يحقق الموقع أو التطبيق، ولمن يتوجه." data-en="We define what the website or app must achieve, and who it serves.">نحدد ماذا تريد أن يحقق الموقع أو التطبيق، ولمن يتوجه.</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h3 data-ar="التصميم" data-en="Design">التصميم</h3>
+        <p data-ar="شكل واضح وسهل على الهاتف والحاسوب، بهوية تناسب عملك." data-en="A clear, easy layout on phone and desktop, with an identity that fits your business.">شكل واضح وسهل على الهاتف والحاسوب، بهوية تناسب عملك.</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h3 data-ar="التطوير" data-en="Development">التطوير</h3>
+        <p data-ar="بناء الصفحات والخصائص والأدوات التفاعلية واختبارها." data-en="Building the pages, features and interactive tools — and testing them.">بناء الصفحات والخصائص والأدوات التفاعلية واختبارها.</p>
+      </div>
+      <div class="step">
+        <span class="num">04</span>
+        <h3 data-ar="النشر" data-en="Launch">النشر</h3>
+        <p data-ar="إطلاق الموقع أو التطبيق برابط حقيقي يصل إليه عملاؤك." data-en="Launching the website or app on a real link your customers can reach.">إطلاق الموقع أو التطبيق برابط حقيقي يصل إليه عملاؤك.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <h2 data-ar="عندك فكرة موقع أو تطبيق؟" data-en="Have an idea for a website or an app?">عندك فكرة موقع أو تطبيق؟</h2>
+    <p data-ar="ابدأ بتجربة أعمالي الخمسة أعلاه — من تطبيق فرصة إلى موقعي صرافة الواحة والشيخ عبده الأزهري — ثم تخيّل منتجك أنت في مكانها." data-en="Start by trying my five projects above — from the Forsa app to the Al-Waha Exchange and Sheikh Abdo Al-Azhari websites — then picture your own product in their place.">ابدأ بتجربة أعمالي الخمسة أعلاه — من تطبيق فرصة إلى موقعي صرافة الواحة والشيخ عبده الأزهري — ثم تخيّل منتجك أنت في مكانها.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://bnjozf3-dot.github.io/forsa-releases/apk/Forsa.apk" download>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 19h16"/></svg>
+        <span data-ar="تحميل تطبيق فرصة" data-en="Download Forsa app">تحميل تطبيق فرصة</span>
+      </a>
+      <a class="btn btn-ghost" href="https://abufarisengineering.com" target="_blank" rel="noopener">
+        <span data-ar="زيارة موقع أبو فارس" data-en="Visit Abu Faris website">زيارة موقع أبو فارس</span>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="https://fatima-legal-demo.bnjozf3.workers.dev/en/" target="_blank" rel="noopener">
+        <span data-ar="تصفّح موقع فاطمة القانوني" data-en="Browse Fatima Legal website">تصفّح موقع فاطمة القانوني</span>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="https://sarafa-demo.pages.dev" target="_blank" rel="noopener">
+        <span data-ar="تصفّح موقع صرافة الواحة" data-en="Browse Al-Waha Exchange website">تصفّح موقع صرافة الواحة</span>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="https://abdo-demo.pages.dev/" target="_blank" rel="noopener">
+        <span data-ar="تصفّح نموذج الشيخ عبده" data-en="Browse Sheikh Abdo demo">تصفّح نموذج الشيخ عبده</span>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <span><span class="latin" data-ar="ريم محمد" data-en="Reem Mohammed">ريم محمد</span> · <span data-ar="مطوّرة مواقع وتطبيقات أندرويد" data-en="Website &amp; Android app developer">مطوّرة مواقع وتطبيقات أندرويد</span></span>
+      <span data-ar="أعمال حقيقية — فرصة، أبو فارس الهندسية، فاطمة للاستشارات القانونية، صرافة الواحة، والشيخ عبده الأزهري" data-en="Real work — Forsa, Abu Faris Engineering, Fatima Legal Consultancy, Al-Waha Exchange &amp; Sheikh Abdo Al-Azhari">أعمال حقيقية — فرصة، أبو فارس الهندسية، فاطمة للاستشارات القانونية، صرافة الواحة، والشيخ عبده الأزهري</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var lang = 'ar';
+  var btn = document.getElementById('langToggle');
+  function apply(next){
+    lang = next;
+    var els = document.querySelectorAll('[data-ar][data-en]');
+    for (var i = 0; i < els.length; i++){
+      els[i].textContent = els[i].getAttribute('data-' + lang);
+    }
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    btn.textContent = (lang === 'ar') ? 'EN' : 'عربي';
+    btn.setAttribute('aria-label', (lang === 'ar') ? 'Switch to English' : 'التبديل إلى العربية');
+    document.title = (lang === 'ar') ? 'ريم محمد — معرض الأعمال' : 'Reem Mohammed — Portfolio';
+  }
+  btn.addEventListener('click', function(){ apply(lang === 'ar' ? 'en' : 'ar'); });
+})();
+</script>
+</body>
+</html>
