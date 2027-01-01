@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نموذج تجريبي — تطبيق كارلفت</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  :root{
+    --ink:#10231c;--muted:#5d7268;--green:#0c7a55;--green2:#0a5c40;
+    --gold:#e8b33d;--bg:#eef4f0;--card:#fff;--line:#dce7df;--soft:#e7f2ec;
+    --red:#c0392b;--radius:18px;
+  }
+  html,body{height:100%}
+  body{
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);
+    background:linear-gradient(160deg,#0a3d2c,#0c7a55 55%,#12a06f);
+    display:flex;justify-content:center;
+  }
+  .app{
+    width:100%;max-width:430px;min-height:100dvh;background:var(--bg);
+    display:flex;flex-direction:column;position:relative;
+    box-shadow:0 0 40px rgba(0,0,0,.35);
+  }
+  header{
+    background:linear-gradient(135deg,#0a3d2c,#0c7a55);color:#fff;
+    padding:16px 18px 14px;border-radius:0 0 22px 22px;
+  }
+  header .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo .mark{
+    width:42px;height:42px;border-radius:12px;background:var(--gold);
+    display:grid;place-items:center;font-size:22px;flex:none;
+  }
+  .logo h1{font-size:19px;line-height:1.2}
+  .logo p{font-size:12px;opacity:.85}
+  .badge{
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+    font-size:11px;padding:5px 9px;border-radius:999px;white-space:nowrap;
+  }
+  main{flex:1;padding:14px 14px 96px;overflow-x:hidden}
+  .tab{display:none;animation:fade .25s ease}
+  .tab.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(16,35,28,.05);
+  }
+  .card h2{font-size:16px;margin-bottom:10px}
+  .mapwrap{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);margin-bottom:12px;background:#e8f0e9}
+  .mapwrap svg{display:block;width:100%;height:auto}
+  label{font-size:12px;color:var(--muted);display:block;margin:0 2px 5px}
+  select,input{
+    width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;
+    font-size:15px;font-family:inherit;background:#fbfdfb;color:var(--ink);outline:none;
+  }
+  select:focus,input:focus{border-color:var(--green)}
+  .places{display:grid;grid-template-columns:1fr;gap:10px}
+  .swap{display:flex;justify-content:center;margin:-2px 0}
+  .swap button{
+    width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);
+    background:#fff;font-size:16px;cursor:pointer;color:var(--green2);
+  }
+  .seg{display:grid;gap:7px;margin-bottom:12px}
+  .seg.c3{grid-template-columns:repeat(3,1fr)}
+  .seg button{
+    border:1.5px solid var(--line);background:#fbfdfb;border-radius:13px;
+    padding:10px 4px;font-family:inherit;font-size:13px;font-weight:700;
+    color:var(--muted);cursor:pointer;line-height:1.55;
+  }
+  .seg button .ico{font-size:18px;display:block}
+  .seg button.active{background:var(--soft);border-color:var(--green);color:var(--green2)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+  .stepper{display:flex;align-items:center;gap:8px}
+  .stepper button{
+    width:40px;height:46px;border-radius:12px;border:1.5px solid var(--line);
+    background:#fff;font-size:19px;font-weight:800;color:var(--green2);cursor:pointer;flex:none;
+  }
+  .stepper .n{
+    flex:1;text-align:center;font-size:17px;font-weight:800;
+    border:1.5px solid var(--line);border-radius:12px;padding:11px 0;background:#fbfdfb;
+  }
+  .fare{
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:12px;
+  }
+  .fare .price{font-size:24px;font-weight:800;color:var(--green2)}
+  .fare .meta{font-size:12.5px;color:var(--muted);text-align:left;line-height:1.7}
+  .btn{
+    width:100%;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:700;
+    font-family:inherit;cursor:pointer;background:var(--green);color:#fff;margin-top:12px;
+    transition:transform .1s,opacity .2s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .btn.gold{background:var(--gold);color:#3a2a05}
+  .btn.ghost{background:#fff;color:var(--green2);border:1.5px solid var(--line)}
+  .btn.red{background:#fdecea;color:var(--red)}
+  .btn.small{padding:11px;font-size:14.5px;margin-top:10px}
+  .note{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.8;padding:2px 8px}
+  .status{display:none;text-align:center;padding:6px 0 2px}
+  .status.show{display:block}
+  .spinner{
+    width:44px;height:44px;border-radius:50%;margin:8px auto;
+    border:5px solid var(--soft);border-top-color:var(--green);
+    animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .status .big{font-size:17px;font-weight:700}
+  .status .small{font-size:13px;color:var(--muted);margin-top:3px}
+  .offers{display:none}
+  .offers.show{display:block}
+  .offer{
+    border:1.5px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;
+    animation:fade .35s ease;background:#fff;
+  }
+  .offer.best{border-color:var(--gold);background:#fffdf4}
+  .offer .top{display:flex;align-items:center;gap:10px}
+  .offer .price{margin-inline-start:auto;text-align:center;flex:none}
+  .offer .price b{font-size:21px;color:var(--green2);display:block;line-height:1.15}
+  .offer .price span{font-size:11px;color:var(--muted)}
+  .drivercard{display:none}
+  .drivercard.show{display:block}
+  .driver{display:flex;align-items:center;gap:12px}
+  .avatar{
+    width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--green),#12a06f);color:#fff;font-size:22px;font-weight:700;
+  }
+  .avatar.sm{width:44px;height:44px;font-size:18px}
+  .driver .name{font-weight:800;font-size:16px}
+  .driver .sub{font-size:13px;color:var(--muted);line-height:1.7}
+  .eta{
+    margin-inline-start:auto;text-align:center;background:var(--soft);
+    border-radius:12px;padding:8px 12px;flex:none;
+  }
+  .eta b{font-size:19px;color:var(--green2);display:block;line-height:1.1}
+  .eta span{font-size:11px;color:var(--muted)}
+  .progress{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:12px}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:99px;transition:width .3s}
+  .agreed{
+    display:flex;justify-content:space-between;align-items:center;
+    background:var(--soft);border-radius:12px;padding:10px 13px;margin-top:12px;
+    font-size:13.5px;font-weight:700;color:var(--green2);
+  }
+  .trip{
+    display:flex;align-items:center;gap:10px;padding:11px 2px;
+    border-bottom:1px solid var(--line);font-size:14px;
+  }
+  .trip:last-child{border-bottom:0}
+  .trip .route{font-weight:700;line-height:1.6}
+  .trip .when{font-size:12px;color:var(--muted);line-height:1.6}
+  .trip .amount{margin-inline-start:auto;font-weight:800;color:var(--green2);white-space:nowrap}
+  .pill{font-size:11px;padding:3px 8px;border-radius:99px;background:var(--soft);color:var(--green2);white-space:nowrap}
+  .pill.gold{background:#fdf3da;color:#8a6410}
+  .pill.pink{background:#fdeef4;color:#a12c5e}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:12px 6px;text-align:center;
+  }
+  .stat b{font-size:20px;color:var(--green2);display:block;line-height:1.25}
+  .stat span{font-size:11.5px;color:var(--muted);line-height:1.5;display:block}
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .toggle-row .t{font-weight:800;font-size:15px}
+  .toggle-row .s{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.6}
+  .switch{position:relative;width:58px;height:32px;flex:none}
+  .switch input{opacity:0;width:0;height:0;position:absolute}
+  .switch .track{
+    position:absolute;inset:0;border-radius:99px;background:#cfdcd3;transition:.25s;cursor:pointer;
+  }
+  .switch .track::after{
+    content:"";position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;
+    border-radius:50%;background:#fff;transition:.25s;box-shadow:0 1px 4px rgba(0,0,0,.25);
+  }
+  .switch input:checked + .track{background:var(--green)}
+  .switch input:checked + .track::after{transform:translateX(-26px)}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .actions .btn{margin-top:10px;padding:13px;font-size:15px}
+  .form-grid{display:grid;gap:10px}
+  .form-grid .row2{align-items:start}
+  .empty{font-size:13.5px;color:var(--muted);text-align:center;padding:10px 0}
+  nav{
+    position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+    width:100%;max-width:430px;background:#fff;border-top:1px solid var(--line);
+    display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+    z-index:10;
+  }
+  nav button{
+    border:0;background:none;font-family:inherit;cursor:pointer;color:var(--muted);
+    font-size:12.5px;font-weight:700;padding:6px 2px;border-radius:12px;line-height:1.5;
+  }
+  nav button .ico{font-size:21px;display:block;line-height:1.2}
+  nav button.active{color:var(--green2);background:var(--soft)}
+  .toast{
+    position:fixed;bottom:92px;left:50%;transform:translate(-50%,16px);
+    background:var(--ink);color:#fff;font-size:14px;font-weight:700;
+    padding:11px 18px;border-radius:99px;opacity:0;pointer-events:none;
+    transition:.3s;z-index:30;max-width:92vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  /* chat sheet */
+  .sheet-back{
+    position:fixed;inset:0;background:rgba(10,35,28,.45);z-index:40;
+    display:none;align-items:flex-end;justify-content:center;
+  }
+  .sheet-back.show{display:flex}
+  .sheet{
+    width:100%;max-width:430px;background:#fff;border-radius:22px 22px 0 0;
+    padding:16px 16px calc(14px + env(safe-area-inset-bottom));
+    animation:fade .25s ease;max-height:78dvh;display:flex;flex-direction:column;
+  }
+  .sheet h3{font-size:16px;margin-bottom:12px}
+  .msgs{overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+  .msg{
+    max-width:82%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.7;
+  }
+  .msg.them{background:var(--soft);align-self:flex-start;border-start-start-radius:4px}
+  .msg.me{background:var(--green);color:#fff;align-self:flex-end;border-start-end-radius:4px}
+  .chatrow{display:grid;grid-template-columns:1fr 76px;gap:8px}
+  .chatrow .btn{margin-top:0;padding:12px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="row">
+      <div class="logo">
+        <div class="mark">🚗</div>
+        <div>
+          <h1>كارلفت الإمارات</h1>
+          <p>كل الإمارات • سعر ثابت متفق عليه • كاش</p>
+        </div>
+      </div>
+      <div class="badge">نموذج تجريبي — بيانات وهمية</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== اطلب رحلة ===== -->
+    <section class="tab active" id="tab-order">
+      <div class="mapwrap" aria-hidden="true">
+        <svg viewBox="0 0 360 250" role="img" aria-label="خريطة تجريبية">
+          <rect width="360" height="250" fill="#e9f1ea"/>
+          <g fill="#d9e8dc">
+            <rect x="14" y="14" width="66" height="44" rx="6"/><rect x="150" y="10" width="80" height="40" rx="6"/>
+            <rect x="262" y="16" width="84" height="52" rx="6"/><rect x="18" y="150" width="70" height="58" rx="6"/>
+            <rect x="140" y="168" width="86" height="60" rx="6"/><rect x="268" y="150" width="78" height="66" rx="6"/>
+            <rect x="96" y="74" width="52" height="34" rx="6"/><rect x="222" y="88" width="56" height="36" rx="6"/>
+          </g>
+          <path d="M0 226 Q90 206 170 224 T360 214 V250 H0 Z" fill="#cfe6f2"/>
+          <g stroke="#ffffff" stroke-width="13" stroke-linecap="round">
+            <path d="M-6 70 H366"/><path d="M-6 140 H366"/>
+            <path d="M96 -6 V256"/><path d="M244 -6 V256"/>
+            <path d="M-6 218 Q120 196 240 210 T366 196" fill="none"/>
+          </g>
+          <g stroke="#f4cf7a" stroke-width="2" stroke-dasharray="8 7">
+            <path d="M-6 70 H366"/><path d="M-6 140 H366"/>
+            <path d="M96 -6 V256"/><path d="M244 -6 V256"/>
+          </g>
+          <path id="routePath" d="M58 196 L96 140 L96 70 L244 70 L244 118 L306 118"
+                fill="none" stroke="#0c7a55" stroke-width="5" stroke-linecap="round"
+                stroke-linejoin="round" stroke-dasharray="1 10"/>
+          <path d="M58 196 L96 140 L96 70 L244 70 L244 118 L306 118"
+                fill="none" stroke="#0c7a55" stroke-width="5" stroke-linecap="round"
+                stroke-linejoin="round" opacity=".28"/>
+          <g font-family="Tahoma,Arial" font-size="11" font-weight="bold">
+            <circle cx="58" cy="196" r="11" fill="#0c7a55" stroke="#fff" stroke-width="3"/>
+            <text x="58" y="200" text-anchor="middle" fill="#fff">أ</text>
+            <circle cx="306" cy="118" r="11" fill="#e8b33d" stroke="#fff" stroke-width="3"/>
+            <text x="306" y="122" text-anchor="middle" fill="#3a2a05">ب</text>
+          </g>
+          <g id="carMarker" transform="translate(58,196)">
+            <circle r="15" fill="#10231c" stroke="#fff" stroke-width="3"/>
+            <text y="5" text-anchor="middle" font-size="14">🚕</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="card">
+        <div class="places">
+          <div>
+            <label for="fromSel">من وين؟ (توصيل من الباب)</label>
+            <select id="fromSel"></select>
+          </div>
+          <div class="swap"><button type="button" id="swapBtn" aria-label="بدّل">⇅</button></div>
+          <div>
+            <label for="toSel">رايح وين؟</label>
+            <select id="toSel"></select>
+          </div>
+        </div>
+
+        <label style="margin-top:14px">نوع الرحلة</label>
+        <div class="seg c3" id="typeSeg">
+          <button type="button" data-type="shared" class="active"><span class="ico">👥</span>مقعد مشترك</button>
+          <button type="button" data-type="private"><span class="ico">🚘</span>سيارة خاصة</button>
+          <button type="button" data-type="monthly"><span class="ico">📅</span>اشتراك شهري</button>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label>عدد المقاعد</label>
+            <div class="stepper">
+              <button type="button" id="seatMinus" aria-label="نقص">−</button>
+              <div class="n" id="seatNum">1</div>
+              <button type="button" id="seatPlus" aria-label="زود">+</button>
+            </div>
+          </div>
+          <div>
+            <label>متين؟</label>
+            <div class="seg c3" id="whenSeg" style="margin-bottom:0">
+              <button type="button" data-when="الآن" class="active">الآن</button>
+              <button type="button" data-when="اليوم مساءً">اليوم مساءً</button>
+              <button type="button" data-when="بكرة صباحاً">بكرة صباحاً</button>
+            </div>
+          </div>
+        </div>
+
+        <label style="margin-top:14px">التكرار</label>
+        <div class="seg c3" id="repeatSeg">
+          <button type="button" data-repeat="مرة واحدة" class="active">مرة واحدة</button>
+          <button type="button" data-repeat="أسبوعي">أسبوعي</button>
+          <button type="button" data-repeat="شهري">شهري</button>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div class="t">للسيدات فقط 🌸</div>
+            <div class="s">رحلات مخصصة للسيدات</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="ladiesToggle">
+            <span class="track"></span>
+          </label>
+        </div>
+
+        <div class="fare">
+          <div>
+            <div style="font-size:12px;color:var(--muted)" id="fareLabel">أجرة المقعد التقريبية • كاش</div>
+            <div class="price" id="farePrice">— درهم</div>
+          </div>
+          <div class="meta" id="fareMeta">— كم<br>— دقيقة</div>
+        </div>
+        <button class="btn" id="orderBtn" type="button">📣 أرسل الطلب لكل السائقين</button>
+        <div class="status" id="statusBox">
+          <div class="spinner"></div>
+          <div class="big" id="statusTitle">تم إرسال طلبك إلى 24 سائقاً…</div>
+          <div class="small">السائقون بيردوا عليك بعروض أسعار — اختر الأنسب</div>
+        </div>
+      </div>
+
+      <div class="card offers" id="offersCard">
+        <h2>💬 عروض السائقين <span class="pill gold">السعر ثابت — بدون زيادة</span></h2>
+        <div id="offersList"></div>
+        <p class="note">قارن السعر والتقييم ووقت الوصول، واختر عرضاً واحداً.</p>
+      </div>
+
+      <div class="card drivercard" id="driverCard">
+        <div class="driver">
+          <div class="avatar" id="cfAvatar">م</div>
+          <div>
+            <div class="name" id="cfName">محمد الأمين ⭐ 4.9</div>
+            <div class="sub" id="cfSub">تويوتا كامري بيضاء<br>لوحة: دبي 12345</div>
+          </div>
+          <div class="eta"><b id="etaNum">4</b><span>دقائق ويصلك</span></div>
+        </div>
+        <div class="agreed"><span>✅ السعر المتفق عليه</span><span id="cfPrice">— درهم كاش</span></div>
+        <div class="progress"><i id="tripProgress"></i></div>
+        <div class="small" id="driverMsg" style="font-size:13px;color:var(--muted);margin-top:8px;text-align:center">السائق في الطريق إليك — حتوصلك بياناته قبل الوصول</div>
+        <button class="btn ghost small" id="chatBtn" type="button">💬 راسل السائق</button>
+      </div>
+
+      <p class="note">زبائن الآيفون: افتح الرابط وأضفه للشاشة الرئيسية — بدون متجر.<br>السائقون على أندرويد لتتبع الـGPS في الخلفية.</p>
+    </section>
+
+    <!-- ===== رحلاتي ===== -->
+    <section class="tab" id="tab-trips">
+      <div class="card">
+        <h2>رحلاتي</h2>
+        <div id="myTrips"></div>
+      </div>
+      <p class="note">كل الرحلات بسعر ثابت متفق عليه قبل المشوار، والدفع كاش للسائق عند الوصول.</p>
+    </section>
+
+    <!-- ===== السائق ===== -->
+    <section class="tab" id="tab-driver">
+      <div class="card">
+        <div class="toggle-row">
+          <div>
+            <div class="t" id="onlineTitle">أنت غير متاح</div>
+            <div class="s">فعّل عشان توصلك طلبات الزبائن وترسل عروضك</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="onlineToggle">
+            <span class="track"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card" id="incomingCard" style="display:none">
+        <h2>🔔 طلب زبون جديد</h2>
+        <div class="trip">
+          <div>
+            <div class="route">الشارقة — المجاز ← ديرة — دبي</div>
+            <div class="when">مقعد مشترك ×1 • اليوم مساءً • زبون على بعد 1.2 كم</div>
+          </div>
+          <div class="amount">20 درهم</div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="acceptBtn" type="button">أرسل عرضي</button>
+          <button class="btn red" id="rejectBtn" type="button">تجاهل</button>
+        </div>
+      </div>
+      <div class="card" id="driverHint">
+        <div class="empty">فعّل «متاح» فوق، وحيظهر ليك طلب تجريبي هنا.</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b id="drvTrips">6</b><span>رحلات اليوم</span></div>
+        <div class="stat"><b id="drvCash">268</b><span>درهم كاش اليوم</span></div>
+        <div class="stat"><b>4.9 ⭐</b><span>تقييمك</span></div>
+      </div>
+
+      <div class="card">
+        <h2>📣 انشر رحلة</h2>
+        <p class="note" style="text-align:start;padding:0 0 10px">عندك مشوار جاي؟ انشره وخلي الزبائن يحجزوا مقاعدهم معاك.</p>
+        <form class="form-grid" id="postTripForm">
+          <div class="row2">
+            <div><label for="postFrom">من</label><select id="postFrom"></select></div>
+            <div><label for="postTo">إلى</label><select id="postTo"></select></div>
+          </div>
+          <div class="row2">
+            <div>
+              <label for="postTime">الوقت</label>
+              <select id="postTime">
+                <option>اليوم 6 مساءً</option><option>اليوم 9 مساءً</option>
+                <option>بكرة 6 صباحاً</option><option>بكرة 8 صباحاً</option>
+                <option>يومياً 6 صباحاً</option>
+              </select>
+            </div>
+            <div>
+              <label for="postSeats">المقاعد المتاحة</label>
+              <select id="postSeats"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+            </div>
+          </div>
+          <div>
+            <label for="postPrice">سعر المقعد (درهم)</label>
+            <input id="postPrice" type="number" min="5" step="1" value="25" inputmode="numeric">
+          </div>
+          <button class="btn gold" type="submit" style="margin-top:0">انشر الرحلة</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>رحلاتي المنشورة</h2>
+        <div id="postedTrips"></div>
+      </div>
+
+      <div class="card">
+        <h2>رحلاتك اليوم</h2>
+        <div id="driverTrips"></div>
+      </div>
+    </section>
+
+    <!-- ===== الإدارة ===== -->
+    <section class="tab" id="tab-admin">
+      <div class="stats">
+        <div class="stat"><b id="admTrips">38</b><span>رحلة اليوم</span></div>
+        <div class="stat"><b id="admOnline">12</b><span>سائق متاح الآن</span></div>
+        <div class="stat"><b id="admCash">1,940</b><span>درهم كاش اليوم</span></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="admBroadcast">64</b><span>طلب مبثوث اليوم</span></div>
+        <div class="stat"><b id="admOffers">171</b><span>عرض سعر أُرسل</span></div>
+        <div class="stat"><b id="admSubs">9</b><span>اشتراك شهري نشط</span></div>
+      </div>
+
+      <div class="card">
+        <h2>📅 اشتراكات شهرية</h2>
+        <div id="subsList"></div>
+      </div>
+
+      <div class="card">
+        <h2>إضافة سائق جديد</h2>
+        <form class="form-grid" id="addDriverForm">
+          <input id="drvName" type="text" placeholder="اسم السائق" autocomplete="off">
+          <select id="drvEmirate">
+            <option>دبي</option><option>أبوظبي</option><option>الشارقة</option>
+            <option>عجمان</option><option>رأس الخيمة</option><option>الفجيرة</option><option>أم القيوين</option>
+          </select>
+          <button class="btn gold" type="submit" style="margin-top:0">أضف السائق</button>
+        </form>
+        <p class="note" style="margin-top:10px">عدد السائقين مفتوح — أضف أي عدد، في أي إمارة.</p>
+        <div id="driverList"></div>
+      </div>
+
+      <div class="card">
+        <h2>رحلات اليوم — كل الإمارات</h2>
+        <div id="adminTrips"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button type="button" data-tab="tab-order" class="active"><span class="ico">🚗</span>اطلب رحلة</button>
+    <button type="button" data-tab="tab-trips"><span class="ico">🧾</span>رحلاتي</button>
+    <button type="button" data-tab="tab-driver"><span class="ico">🧑‍✈️</span>السائق</button>
+    <button type="button" data-tab="tab-admin"><span class="ico">📊</span>الإدارة</button>
+  </nav>
+  <div class="toast" id="toast"></div>
+
+  <!-- chat sheet -->
+  <div class="sheet-back" id="chatBack">
+    <div class="sheet" role="dialog" aria-label="محادثة السائق">
+      <h3 id="chatTitle">💬 محادثة السائق</h3>
+      <div class="msgs" id="chatMsgs"></div>
+      <div class="chatrow">
+        <input id="chatInput" type="text" placeholder="اكتب رسالتك…" autocomplete="off">
+        <button class="btn" id="chatSend" type="button">أرسل</button>
+      </div>
+      <button class="btn ghost small" id="chatClose" type="button">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var PLACES = [
+    {id:"deira",   name:"ديرة — دبي",        x:25, y:25},
+    {id:"marina",  name:"مارينا — دبي",      x:8,  y:42},
+    {id:"sharjah", name:"المجاز — الشارقة",  x:33, y:14},
+    {id:"ajman",   name:"عجمان — الكورنيش",  x:40, y:6},
+    {id:"abudhabi",name:"الكورنيش — أبوظبي", x:-95,y:55},
+    {id:"rak",     name:"رأس الخيمة — النخيل",x:78,y:-38},
+    {id:"fujairah",name:"الفجيرة — المدينة", x:105,y:30},
+    {id:"uaq",     name:"أم القيوين",        x:58, y:-8}
+  ];
+  function $(id){return document.getElementById(id);}
+  function place(id){for(var i=0;i<PLACES.length;i++)if(PLACES[i].id===id)return PLACES[i];return PLACES[0];}
+  function distKm(a,b){
+    var dx=a.x-b.x, dy=a.y-b.y;
+    return Math.max(2, Math.round(Math.sqrt(dx*dx+dy*dy)*1.15));
+  }
+  function toast(msg){
+    var t=$("toast"); t.textContent=msg; t.classList.add("show");
+    clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},2600);
+  }
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+  /* ---- tabs ---- */
+  var navBtns=document.querySelectorAll("nav button");
+  navBtns.forEach(function(btn){
+    btn.addEventListener("click",function(){
+      navBtns.forEach(function(b){b.classList.remove("active");});
+      btn.classList.add("active");
+      document.querySelectorAll(".tab").forEach(function(s){s.classList.remove("active");});
+      $(btn.getAttribute("data-tab")).classList.add("active");
+      window.scrollTo(0,0);
+    });
+  });
+
+  /* ---- state ---- */
+  var state={type:"shared", seats:1, when:"الآن", repeat:"مرة واحدة", ladies:false};
+  var TYPE_LABEL={shared:"مقعد مشترك", private:"سيارة خاصة", monthly:"اشتراك شهري"};
+
+  function segWire(id, attr, cb){
+    var box=$(id);
+    box.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click",function(){
+        box.querySelectorAll("button").forEach(function(x){x.classList.remove("active");});
+        b.classList.add("active");
+        cb(b.getAttribute(attr));
+      });
+    });
+  }
+  segWire("typeSeg","data-type",function(v){state.type=v;updateFare();});
+  segWire("whenSeg","data-when",function(v){state.when=v;});
+  segWire("repeatSeg","data-repeat",function(v){state.repeat=v;});
+  $("seatMinus").addEventListener("click",function(){
+    state.seats=Math.max(1,state.seats-1); $("seatNum").textContent=state.seats; updateFare();
+  });
+  $("seatPlus").addEventListener("click",function(){
+    state.seats=Math.min(4,state.seats+1); $("seatNum").textContent=state.seats; updateFare();
+  });
+  $("ladiesToggle").addEventListener("change",function(e){state.ladies=e.target.checked;});
+
+  /* ---- places & fare ---- */
+  var fromSel=$("fromSel"), toSel=$("toSel");
+  [fromSel,toSel,$("postFrom"),$("postTo")].forEach(function(sel){
+    PLACES.forEach(function(p){ sel.add(new Option(p.name,p.id)); });
+  });
+  fromSel.value="sharjah"; toSel.value="deira";
+  $("postFrom").value="sharjah"; $("postTo").value="deira";
+
+  var current={km:0,mins:0,base:0,total:0,unit:""};
+  function priceFor(type,base){
+    var seat=Math.max(10,Math.round(base*0.45));
+    if(type==="shared")  return seat;
+    if(type==="private") return base;
+    return Math.round(seat*36/10)*10; /* monthly, per seat */
+  }
+  function updateFare(){
+    if(fromSel.value===toSel.value){
+      toSel.value = (fromSel.value==="deira") ? "sharjah" : "deira";
+    }
+    var a=place(fromSel.value), b=place(toSel.value);
+    current.km=distKm(a,b);
+    current.base=Math.round(10 + current.km*2.2);
+    current.mins=Math.round(current.km*1.6)+6;
+    var unit=priceFor(state.type,current.base);
+    current.total = (state.type==="private") ? unit : unit*state.seats;
+    current.unit  = (state.type==="monthly") ? "درهم / شهر" : "درهم";
+    $("fareLabel").textContent =
+      state.type==="shared"  ? "أجرة المقعد التقريبية • كاش" :
+      state.type==="private" ? "أجرة السيارة كاملة • كاش" :
+                               "اشتراك شهري ذهاب وعودة • كاش";
+    $("farePrice").textContent=current.total.toLocaleString("en")+" "+current.unit;
+    $("fareMeta").innerHTML=current.km+" كم تقريباً<br>"+current.mins+" دقيقة تقريباً";
+  }
+  fromSel.addEventListener("change",updateFare);
+  toSel.addEventListener("change",updateFare);
+  $("swapBtn").addEventListener("click",function(){
+    var v=fromSel.value; fromSel.value=toSel.value; toSel.value=v; updateFare();
+  });
+  updateFare();
+
+  /* ---- dummy trips ---- */
+  var myTrips=[
+    {route:"المجاز — الشارقة ← ديرة — دبي", when:"أمس • مقعد مشترك • مع محمد الأمين", amount:20, unit:"درهم"},
+    {route:"مارينا — دبي ← الكورنيش — أبوظبي", when:"قبل 3 أيام • سيارة خاصة • مع خالد عمر", amount:285, unit:"درهم"},
+    {route:"عجمان — الكورنيش ← المجاز — الشارقة", when:"اشتراك شهري • أيام العمل", amount:650, unit:"درهم / شهر"}
+  ];
+  function renderTrips(el,list){
+    el.innerHTML=list.map(function(t){
+      return '<div class="trip"><div><div class="route">'+esc(t.route)+'</div>'+
+             '<div class="when">'+esc(t.when)+'</div></div>'+
+             '<span class="pill">كاش</span><div class="amount">'+t.amount+' '+(t.unit||"درهم")+'</div></div>';
+    }).join("");
+  }
+  renderTrips($("myTrips"),myTrips);
+  renderTrips($("driverTrips"),[
+    {route:"ديرة — دبي ← مارينا — دبي", when:"اليوم • سيارة خاصة", amount:55},
+    {route:"المجاز — الشارقة ← عجمان — الكورنيش", when:"اليوم • 3 مقاعد مشتركة", amount:54},
+    {route:"رأس الخيمة — النخيل ← أم القيوين", when:"اليوم • مقعدان", amount:80}
+  ]);
+  renderTrips($("adminTrips"),[
+    {route:"ديرة — دبي ← المجاز — الشارقة", when:"قبل 12 دقيقة • محمد الأمين • مقعد مشترك", amount:20},
+    {route:"الكورنيش — أبوظبي ← مارينا — دبي", when:"قبل 40 دقيقة • خالد عمر • سيارة خاصة", amount:285},
+    {route:"عجمان — الكورنيش ← رأس الخيمة — النخيل", when:"قبل ساعة • سامي حسن • 3 مقاعد", amount:120},
+    {route:"الفجيرة — المدينة ← ديرة — دبي", when:"قبل ساعتين • عمر فاروق • سيارة خاصة", amount:310}
+  ]);
+  renderTrips($("subsList"),[
+    {route:"المجاز — الشارقة ← ديرة — دبي", when:"زبونة: أم سارة • ذهاب وعودة أيام العمل", amount:720, unit:"درهم / شهر"},
+    {route:"عجمان — الكورنيش ← مارينا — دبي", when:"زبون: أبو يوسف • صباحاً فقط", amount:900, unit:"درهم / شهر"},
+    {route:"أم القيوين ← المجاز — الشارقة", when:"زبونة: نورة • للسيدات فقط", amount:680, unit:"درهم / شهر"}
+  ]);
+
+  /* ---- broadcast + offers ---- */
+  var DRIVERS=[
+    {name:"محمد الأمين", rating:"4.9", car:"تويوتا كامري بيضاء", plate:"دبي 12345", eta:4, seats:2, ladies:false, factor:0.9},
+    {name:"أم خالد",     rating:"5.0", car:"نيسان صني فضية",   plate:"الشارقة 6789", eta:7, seats:3, ladies:true,  factor:1.0},
+    {name:"سامي حسن",    rating:"4.8", car:"هيونداي إلنترا",   plate:"عجمان 2468",  eta:3, seats:1, ladies:false, factor:1.15}
+  ];
+  var orderBtn=$("orderBtn"), busy=false, chosen=null;
+  orderBtn.addEventListener("click",function(){
+    if(busy) return; busy=true;
+    orderBtn.disabled=true; orderBtn.textContent="جاري إرسال الطلب…";
+    $("driverCard").classList.remove("show");
+    $("offersCard").classList.remove("show");
+    $("offersList").innerHTML="";
+    var st=$("statusBox"); st.classList.add("show");
+    $("statusTitle").textContent="تم إرسال طلبك إلى 24 سائقاً…";
+    $("admBroadcast").textContent=parseInt($("admBroadcast").textContent,10)+1;
+
+    setTimeout(function(){
+      st.classList.remove("show");
+      $("offersCard").classList.add("show");
+      toast("💬 وصلتك عروض من السائقين");
+      DRIVERS.forEach(function(d,i){
+        setTimeout(function(){ addOffer(d,i); }, 450*(i+1));
+      });
+    },1500);
+  });
+
+  function addOffer(d,i){
+    var price=Math.round(current.total*d.factor);
+    if(state.type==="monthly") price=Math.round(price/10)*10;
+    var div=document.createElement("div");
+    div.className="offer"+(i===0?" best":"");
+    div.innerHTML=
+      '<div class="top"><div class="avatar sm">'+esc(d.name.charAt(0))+'</div>'+
+      '<div><div class="driver"><div><div class="name" style="font-weight:800">'+esc(d.name)+' ⭐ '+d.rating+
+      (i===0?' <span class="pill gold">أفضل سعر</span>':'')+
+      (d.ladies?' <span class="pill pink">للسيدات فقط 🌸</span>':'')+
+      '</div><div class="sub" style="font-size:13px;color:var(--muted);line-height:1.7">'+
+      esc(d.car)+' • لوحة '+esc(d.plate)+'<br>يصل خلال '+d.eta+' دقائق • باقي '+d.seats+' مقعد</div></div></div></div>'+
+      '<div class="price"><b>'+price.toLocaleString("en")+'</b><span>'+current.unit+' كاش</span></div></div>'+
+      '<button class="btn small" type="button">اختر هذا العرض</button>';
+    div.querySelector("button").addEventListener("click",function(){ pickOffer(d,price); });
+    $("offersList").appendChild(div);
+    $("admOffers").textContent=parseInt($("admOffers").textContent,10)+1;
+  }
+
+  function pickOffer(d,price){
+    chosen={driver:d,price:price};
+    $("offersCard").classList.remove("show");
+    $("cfAvatar").textContent=d.name.charAt(0);
+    $("cfName").textContent=d.name+" ⭐ "+d.rating;
+    $("cfSub").innerHTML=esc(d.car)+"<br>لوحة: "+esc(d.plate);
+    $("cfPrice").textContent=price.toLocaleString("en")+" "+current.unit+" كاش";
+    $("driverCard").classList.add("show");
+    $("driverMsg").textContent="تم الاتفاق على السعر — السائق في الطريق إليك";
+    toast("✅ تم تأكيد رحلتك مع "+d.name);
+    seedChat(d);
+    animateCar(price,d);
+  }
+
+  function animateCar(price,d){
+    var path=$("routePath"), car=$("carMarker");
+    var len=path.getTotalLength(), start=Date.now(), DURATION=4200;
+    var timer=setInterval(frame,50);
+    function frame(){
+      var p=Math.min(1,(Date.now()-start)/DURATION);
+      var pt=path.getPointAtLength(len*p);
+      car.setAttribute("transform","translate("+pt.x+","+pt.y+")");
+      $("tripProgress").style.width=(p*100)+"%";
+      $("etaNum").textContent=Math.max(0,Math.ceil(d.eta*(1-p)));
+      if(p>=1){
+        clearInterval(timer);
+        $("etaNum").textContent="0";
+        $("driverMsg").textContent="✅ وصل السائق — رحلة سعيدة! الدفع كاش "+price.toLocaleString("en")+" "+current.unit;
+        toast("🚕 وصل السائق");
+        myTrips.unshift({
+          route:place(fromSel.value).name+" ← "+place(toSel.value).name,
+          when:"الآن • "+TYPE_LABEL[state.type]+" • "+state.when+
+               (state.repeat!=="مرة واحدة"?" • "+state.repeat:"")+
+               (state.ladies?" • للسيدات فقط":"")+" • مع "+d.name,
+          amount:price, unit:current.unit
+        });
+        renderTrips($("myTrips"),myTrips);
+        orderBtn.disabled=false; orderBtn.textContent="📣 أرسل طلباً جديداً لكل السائقين";
+        busy=false;
+      }
+    }
+    frame();
+  }
+
+  /* ---- chat ---- */
+  function seedChat(d){
+    $("chatTitle").textContent="💬 محادثة "+d.name;
+    $("chatMsgs").innerHTML=
+      '<div class="msg them">السلام عليكم، أنا '+esc(d.name)+'، قبلت طلبك وجاييك في الطريق 🚗</div>'+
+      '<div class="msg them">سيارتي '+esc(d.car)+'، لوحة '+esc(d.plate)+'</div>'+
+      '<div class="msg me">وعليكم السلام، تمام أنا جاهز عند الباب</div>';
+  }
+  $("chatBtn").addEventListener("click",function(){
+    if(!chosen) seedChat(DRIVERS[0]);
+    $("chatBack").classList.add("show");
+  });
+  $("chatClose").addEventListener("click",function(){ $("chatBack").classList.remove("show"); });
+  $("chatBack").addEventListener("click",function(e){
+    if(e.target===$("chatBack")) $("chatBack").classList.remove("show");
+  });
+  function sendChat(){
+    var inp=$("chatInput"), v=inp.value.trim();
+    if(!v) return;
+    var div=document.createElement("div");
+    div.className="msg me"; div.textContent=v;
+    $("chatMsgs").appendChild(div);
+    inp.value="";
+    $("chatMsgs").scrollTop=$("chatMsgs").scrollHeight;
+    setTimeout(function(){
+      var r=document.createElement("div");
+      r.className="msg them"; r.textContent="تمام، وصلت قريب منك 👍";
+      $("chatMsgs").appendChild(r);
+      $("chatMsgs").scrollTop=$("chatMsgs").scrollHeight;
+    },900);
+  }
+  $("chatSend").addEventListener("click",sendChat);
+  $("chatInput").addEventListener("keydown",function(e){ if(e.key==="Enter") sendChat(); });
+
+  /* ---- driver tab ---- */
+  var toggle=$("onlineToggle");
+  toggle.addEventListener("change",function(){
+    if(toggle.checked){
+      $("onlineTitle").textContent="أنت متاح الآن ✅";
+      $("driverHint").style.display="none";
+      setTimeout(function(){
+        if(toggle.checked){ $("incomingCard").style.display="block"; toast("🔔 طلب زبون جديد"); }
+      },700);
+    }else{
+      $("onlineTitle").textContent="أنت غير متاح";
+      $("incomingCard").style.display="none";
+      $("driverHint").style.display="block";
+    }
+  });
+  $("acceptBtn").addEventListener("click",function(){
+    $("incomingCard").style.display="none";
+    $("drvTrips").textContent=parseInt($("drvTrips").textContent,10)+1;
+    $("drvCash").textContent=parseInt($("drvCash").textContent,10)+20;
+    toast("✅ أرسلت عرضك — الزبون بيختار بين العروض");
+  });
+  $("rejectBtn").addEventListener("click",function(){
+    $("incomingCard").style.display="none";
+    toast("تم التجاهل — حيوصلك طلب ثاني");
+    setTimeout(function(){ if(toggle.checked) $("incomingCard").style.display="block"; },3500);
+  });
+
+  /* ---- driver: post a trip ---- */
+  var posted=[
+    {route:"المجاز — الشارقة ← ديرة — دبي", time:"يومياً 6 صباحاً", seats:3, joined:2, price:20}
+  ];
+  function renderPosted(){
+    $("postedTrips").innerHTML=posted.map(function(t){
+      return '<div class="trip"><div><div class="route">'+esc(t.route)+'</div>'+
+        '<div class="when">'+esc(t.time)+' • انضم '+t.joined+' من '+t.seats+' مقاعد</div></div>'+
+        '<span class="pill gold">'+t.price+' درهم / مقعد</span></div>';
+    }).join("");
+  }
+  renderPosted();
+  $("postTripForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    if($("postFrom").value===$("postTo").value){ toast("اختر مدينتين مختلفتين"); return; }
+    var price=parseInt($("postPrice").value,10);
+    if(!price||price<5){ toast("اكتب سعر مقعد صحيح"); return; }
+    var trip={
+      route:place($("postFrom").value).name+" ← "+place($("postTo").value).name,
+      time:$("postTime").value, seats:parseInt($("postSeats").value,10),
+      joined:0, price:price
+    };
+    posted.unshift(trip);
+    renderPosted();
+    toast("✅ نُشرت رحلتك — الزبائن يقدرون يحجزون");
+    setTimeout(function(){
+      if(trip.joined<trip.seats){ trip.joined++; renderPosted(); toast("🎉 زبون حجز مقعداً في رحلتك"); }
+    },3000);
+  });
+
+  /* ---- admin tab ---- */
+  var drivers=[
+    {name:"محمد الأمين", emirate:"الشارقة"},
+    {name:"أم خالد", emirate:"دبي"},
+    {name:"سامي حسن", emirate:"عجمان"}
+  ];
+  function renderDrivers(){
+    $("driverList").innerHTML=drivers.map(function(d){
+      return '<div class="trip"><div class="route">'+esc(d.name)+'</div>'+
+             '<span class="pill gold">'+esc(d.emirate)+'</span></div>';
+    }).join("");
+  }
+  renderDrivers();
+  $("addDriverForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=$("drvName").value.trim();
+    if(!name){ toast("اكتب اسم السائق أول"); return; }
+    drivers.unshift({name:name, emirate:$("drvEmirate").value});
+    renderDrivers();
+    $("admOnline").textContent=parseInt($("admOnline").textContent,10)+1;
+    $("drvName").value="";
+    toast("✅ أُضيف السائق "+name);
+  });
+})();
+</script>
+</body>
+</html>
