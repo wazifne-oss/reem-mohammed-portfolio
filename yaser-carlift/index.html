@@ -218,9 +218,120 @@
   .msg.me{background:var(--green);color:#fff;align-self:flex-end;border-start-end-radius:4px}
   .chatrow{display:grid;grid-template-columns:1fr 76px;gap:8px}
   .chatrow .btn{margin-top:0;padding:12px;font-size:15px}
+
+  /* ===== home v3: rich hero home ===== */
+  body.home header{display:none}
+  body.home main{padding-top:0}
+  .hero{
+    position:relative;overflow:hidden;color:#fff;margin:0 -14px;
+    background:linear-gradient(150deg,#062e21 0%,#0a5c40 52%,#0e8a5f 100%);
+    border-radius:0 0 30px 30px;padding:18px 18px 46px;
+  }
+  .hero .sky{position:absolute;inset:auto 0 0 0;width:100%;height:150px;opacity:.5;pointer-events:none}
+  .hero .glow{position:absolute;width:280px;height:280px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(232,179,61,.38),rgba(232,179,61,0) 65%);top:-120px;inset-inline-end:-70px}
+  .hero-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .hero .logo .mark{width:46px;height:46px;border-radius:14px;font-size:24px;
+    background:linear-gradient(145deg,#f6cd63,#e8b33d);box-shadow:0 6px 16px rgba(0,0,0,.28)}
+  .hero .logo h1{font-size:18px;white-space:nowrap}
+  .hero .logo p{font-size:11.5px;opacity:.88;white-space:nowrap}
+  .greet{position:relative;margin-top:20px;font-size:27px;font-weight:800;line-height:1.45;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+  .greet small{display:block;font-size:14px;font-weight:600;opacity:.92;margin-top:2px}
+  .livebadge{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);
+    padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:700;backdrop-filter:blur(3px)}
+  .livedot{width:9px;height:9px;border-radius:50%;background:#37e08b;flex:none;
+    box-shadow:0 0 0 0 rgba(55,224,139,.7);animation:pulse 1.8s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(55,224,139,0)}100%{box-shadow:0 0 0 0 rgba(55,224,139,0)}}
+  .herocar{position:relative;margin-top:16px}
+  .herocar svg{display:block;width:100%;height:auto}
+  .booking{position:relative;z-index:3;margin:-34px 2px 14px;border:0;border-radius:24px;
+    padding:18px 16px 16px;box-shadow:0 18px 38px rgba(10,61,44,.20)}
+  .booking h2{font-size:17px;margin-bottom:12px}
+  .places{position:relative}
+  .places .dotcol{position:absolute;inset-inline-start:15px;top:47px;bottom:22px;width:0;
+    border-inline-start:3px dotted #bcd6c6;z-index:0}
+  .places select{position:relative;z-index:1;padding-inline-start:34px;font-size:16px;font-weight:700;
+    border-radius:14px;background:#f7fbf8}
+  .places .pin{position:absolute;inset-inline-start:9px;z-index:2;width:15px;height:15px;border-radius:50%;
+    border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.25)}
+  .pin.from{background:var(--green);top:47px}
+  .pin.to{background:var(--gold);bottom:15px}
+  .swap{position:relative;z-index:2}
+  .swap button{width:38px;height:38px;font-size:18px;box-shadow:0 4px 12px rgba(16,35,28,.16);
+    border-color:#cfe2d6;background:#fff}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
+  .tiles button{border:2px solid var(--line);background:#fbfdfb;border-radius:17px;padding:13px 4px 11px;
+    font-family:inherit;font-size:13.5px;font-weight:800;color:var(--muted);cursor:pointer;line-height:1.5;
+    transition:border-color .15s,background .15s,transform .1s}
+  .tiles button:active{transform:scale(.97)}
+  .tiles button .ico{font-size:27px;display:block;line-height:1.25}
+  .tiles button .from{display:block;font-size:12px;font-weight:700;color:var(--green);margin-top:2px}
+  .tiles button.active{background:linear-gradient(160deg,#eef7f1,#e2f1e8);border-color:var(--green);
+    color:var(--green2);box-shadow:0 8px 18px rgba(12,122,85,.16)}
+  .fare{background:linear-gradient(135deg,#e9f5ee,#fdf6e0);border:1px solid #e3ecd9;border-radius:16px}
+  .fare .price{font-size:29px}
+  #orderBtn{background:linear-gradient(135deg,#0e8a5f,#0a5c40);border-radius:17px;padding:17px;
+    font-size:18px;box-shadow:0 12px 24px rgba(10,92,64,.32)}
+  .sec-title{font-size:17px;font-weight:800;margin:20px 4px 11px;display:flex;align-items:center;gap:8px}
+  .sec-title .more{margin-inline-start:auto;font-size:12.5px;color:var(--green);font-weight:700}
+  .hscroll{display:flex;gap:11px;overflow-x:auto;padding:2px 2px 10px;margin:0 -14px;
+    padding-inline:14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .hscroll::-webkit-scrollbar{display:none}
+  .routecard{flex:none;width:172px;border:0;text-align:start;font-family:inherit;cursor:pointer;
+    border-radius:20px;padding:15px;color:#fff;position:relative;overflow:hidden;
+    box-shadow:0 12px 24px rgba(10,61,44,.22)}
+  .routecard::after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;
+    background:rgba(255,255,255,.13);top:-52px;inset-inline-end:-34px}
+  .routecard .cities{font-size:16.5px;font-weight:800;line-height:1.65;position:relative;z-index:1}
+  .routecard .sub{font-size:12px;opacity:.9;position:relative;z-index:1}
+  .routecard .pr{margin-top:11px;display:inline-block;background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.35);padding:4px 11px;border-radius:999px;
+    font-size:13px;font-weight:800;position:relative;z-index:1}
+  .rc1{background:linear-gradient(140deg,#0a5c40,#12a06f)}
+  .rc2{background:linear-gradient(140deg,#8a6410,#e8b33d)}
+  .rc3{background:linear-gradient(140deg,#0d4d6e,#1a86b8)}
+  .rc4{background:linear-gradient(140deg,#5b2d8e,#8b5cc7)}
+  .svc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .svc button{border:1px solid var(--line);background:#fff;border-radius:19px;padding:15px 3px 12px;
+    font-family:inherit;font-size:13px;font-weight:800;color:var(--ink);cursor:pointer;line-height:1.55;
+    box-shadow:0 6px 16px rgba(16,35,28,.06)}
+  .svc button:active{transform:scale(.96)}
+  .svc .ico{display:grid;place-items:center;width:47px;height:47px;margin:0 auto 7px;border-radius:15px;font-size:24px}
+  .svc .i1{background:#e3f0fb}.svc .i2{background:#fdeef4}.svc .i3{background:#e7f2ec}.svc .i4{background:#fdf3da}
+  .drvstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .drvmini{background:#fff;border:1px solid var(--line);border-radius:19px;padding:14px 8px 12px;
+    text-align:center;box-shadow:0 6px 16px rgba(16,35,28,.06)}
+  .drvmini .avwrap{position:relative;width:54px;margin:0 auto 8px}
+  .drvmini .avatar{width:54px;height:54px;font-size:22px}
+  .drvmini .on{position:absolute;bottom:1px;inset-inline-end:1px;width:14px;height:14px;border-radius:50%;
+    background:#22c55e;border:2.5px solid #fff}
+  .drvmini .nm{font-weight:800;font-size:14.5px;line-height:1.5}
+  .drvmini .rt{font-size:12.5px;color:#8a6410;font-weight:700}
+  .drvmini .car{font-size:12px;color:var(--muted);line-height:1.6}
+  .drvmini .away{display:inline-block;margin-top:7px;background:var(--soft);color:var(--green2);
+    font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+  .trust{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+    background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px 10px;margin-top:16px;
+    font-size:13px;font-weight:800;color:var(--green2);box-shadow:0 6px 16px rgba(16,35,28,.05)}
+  .trust span{display:inline-flex;align-items:center;gap:5px}
+  .trust i{color:var(--gold);font-style:normal}
+  .mapcard{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);
+    margin-top:16px;box-shadow:0 12px 26px rgba(16,35,28,.10);background:#e8f0e9}
+  .mapcard svg{display:block;width:100%;height:auto}
+  .mapoverlay{position:absolute;top:11px;inset-inline:11px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:5px 9px;
+    background:rgba(255,255,255,.94);border-radius:15px;padding:10px 13px;
+    box-shadow:0 8px 20px rgba(16,35,28,.16);font-size:13.5px;font-weight:800}
+  .mapoverlay .gps{justify-self:start;background:var(--green);color:#fff;font-size:11.5px;
+    padding:4px 9px;border-radius:999px}
+  .mapoverlay .sum{color:var(--green2);white-space:nowrap;font-size:13px;text-align:end}
+  .mapoverlay #mapRoute{grid-column:1/-1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+  nav{box-shadow:0 -8px 24px rgba(16,35,28,.10);border-top:0;border-radius:22px 22px 0 0}
+  nav button{border-radius:15px}
+  nav button.active{background:linear-gradient(160deg,#e9f5ee,#fdf6e0)}
 </style>
 </head>
-<body>
+<body class="home">
 <div class="app">
   <header>
     <div class="row">
@@ -238,46 +349,72 @@
   <main>
     <!-- ===== اطلب رحلة ===== -->
     <section class="tab active" id="tab-order">
-      <div class="mapwrap" aria-hidden="true">
-        <svg viewBox="0 0 360 250" role="img" aria-label="خريطة تجريبية">
-          <rect width="360" height="250" fill="#e9f1ea"/>
-          <g fill="#d9e8dc">
-            <rect x="14" y="14" width="66" height="44" rx="6"/><rect x="150" y="10" width="80" height="40" rx="6"/>
-            <rect x="262" y="16" width="84" height="52" rx="6"/><rect x="18" y="150" width="70" height="58" rx="6"/>
-            <rect x="140" y="168" width="86" height="60" rx="6"/><rect x="268" y="150" width="78" height="66" rx="6"/>
-            <rect x="96" y="74" width="52" height="34" rx="6"/><rect x="222" y="88" width="56" height="36" rx="6"/>
+      <div class="hero">
+        <div class="glow"></div>
+        <svg class="sky" viewBox="0 0 430 150" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="#04301f">
+            <rect x="6" y="72" width="30" height="78"/><rect x="42" y="48" width="24" height="102"/>
+            <rect x="72" y="86" width="34" height="64"/><path d="M118 150 V38 l7-26 7 26 V150 Z"/>
+            <rect x="140" y="64" width="28" height="86"/><rect x="176" y="92" width="38" height="58"/>
+            <path d="M226 150 V58 q10-30 20 0 V150 Z"/><rect x="254" y="78" width="26" height="72"/>
+            <rect x="288" y="44" width="22" height="106"/><rect x="316" y="84" width="36" height="66"/>
+            <path d="M362 150 V66 l6-20 6 20 V150 Z"/><rect x="382" y="58" width="28" height="92"/>
           </g>
-          <path d="M0 226 Q90 206 170 224 T360 214 V250 H0 Z" fill="#cfe6f2"/>
-          <g stroke="#ffffff" stroke-width="13" stroke-linecap="round">
-            <path d="M-6 70 H366"/><path d="M-6 140 H366"/>
-            <path d="M96 -6 V256"/><path d="M244 -6 V256"/>
-            <path d="M-6 218 Q120 196 240 210 T366 196" fill="none"/>
-          </g>
-          <g stroke="#f4cf7a" stroke-width="2" stroke-dasharray="8 7">
-            <path d="M-6 70 H366"/><path d="M-6 140 H366"/>
-            <path d="M96 -6 V256"/><path d="M244 -6 V256"/>
-          </g>
-          <path id="routePath" d="M58 196 L96 140 L96 70 L244 70 L244 118 L306 118"
-                fill="none" stroke="#0c7a55" stroke-width="5" stroke-linecap="round"
-                stroke-linejoin="round" stroke-dasharray="1 10"/>
-          <path d="M58 196 L96 140 L96 70 L244 70 L244 118 L306 118"
-                fill="none" stroke="#0c7a55" stroke-width="5" stroke-linecap="round"
-                stroke-linejoin="round" opacity=".28"/>
-          <g font-family="Tahoma,Arial" font-size="11" font-weight="bold">
-            <circle cx="58" cy="196" r="11" fill="#0c7a55" stroke="#fff" stroke-width="3"/>
-            <text x="58" y="200" text-anchor="middle" fill="#fff">أ</text>
-            <circle cx="306" cy="118" r="11" fill="#e8b33d" stroke="#fff" stroke-width="3"/>
-            <text x="306" y="122" text-anchor="middle" fill="#3a2a05">ب</text>
-          </g>
-          <g id="carMarker" transform="translate(58,196)">
-            <circle r="15" fill="#10231c" stroke="#fff" stroke-width="3"/>
-            <text y="5" text-anchor="middle" font-size="14">🚕</text>
+          <g fill="#f6cd63" opacity=".85">
+            <rect x="48" y="58" width="5" height="6"/><rect x="56" y="74" width="5" height="6"/>
+            <rect x="146" y="76" width="5" height="6"/><rect x="294" y="56" width="5" height="6"/>
+            <rect x="388" y="70" width="5" height="6"/><rect x="322" y="96" width="5" height="6"/>
+            <rect x="14" y="86" width="5" height="6"/><rect x="232" y="84" width="5" height="6"/>
           </g>
         </svg>
+        <div class="hero-top">
+          <div class="logo">
+            <div class="mark">🚗</div>
+            <div>
+              <h1>كارلفت الإمارات</h1>
+              <p>كل الإمارات • من بابك لبابك</p>
+            </div>
+          </div>
+          <div class="badge">نموذج تجريبي — بيانات وهمية</div>
+        </div>
+        <div class="greet">أهلاً بيك 👋 وين ماشي اليوم؟
+          <small>اطلب مشوارك وخلي السائقين يتنافسوا على سعرك</small>
+        </div>
+        <div class="livebadge"><span class="livedot"></span>24 سائق متصل الآن في الإمارات</div>
+        <div class="herocar" aria-hidden="true">
+          <svg viewBox="0 0 398 118">
+            <ellipse cx="199" cy="104" rx="168" ry="9" fill="rgba(0,0,0,.22)"/>
+            <g stroke="#f6cd63" stroke-width="4" stroke-linecap="round" stroke-dasharray="26 18" opacity=".9">
+              <path d="M6 106 H392"/>
+            </g>
+            <path d="M52 88 q4-22 30-27 l34-4 q16-24 46-28 l58-3 q30 1 50 24 l40 7 q32 5 38 22 q2 9-8 11 l-22 2 a26 26 0 0 0-52 0 l-96 0 a26 26 0 0 0-52 0 l-52-2 q-15-1-14-12 Z" fill="#f4f8f5"/>
+            <path d="M52 88 q4-22 30-27 l34-4 q16-24 46-28 l58-3 q30 1 50 24 l40 7 q32 5 38 22 q2 9-8 11 l-22 2 a26 26 0 0 0-52 0 l-96 0 a26 26 0 0 0-52 0 l-52-2 q-15-1-14-12 Z" fill="none" stroke="#0a5c40" stroke-width="2.5"/>
+            <path d="M126 56 q13-19 38-22 l14-1 v23 Z M190 33 l28-1 q22 1 38 23 l-66 1 Z" fill="#bfe0d2"/>
+            <path d="M58 78 q120-14 282-4" stroke="#e8b33d" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <circle cx="336" cy="72" r="6" fill="#f6cd63"/>
+            <rect x="56" y="70" width="14" height="7" rx="3.5" fill="#e0655a"/>
+            <g>
+              <circle cx="94" cy="92" r="21" fill="#10231c"/><circle cx="94" cy="92" r="10" fill="#d7e5dc"/>
+              <circle cx="94" cy="92" r="4" fill="#0a5c40"/>
+              <circle cx="292" cy="92" r="21" fill="#10231c"/><circle cx="292" cy="92" r="10" fill="#d7e5dc"/>
+              <circle cx="292" cy="92" r="4" fill="#0a5c40"/>
+            </g>
+            <g font-family="Tahoma,Arial" font-size="12" font-weight="bold">
+              <circle cx="34" cy="30" r="13" fill="#0c7a55" stroke="#fff" stroke-width="3"/>
+              <text x="34" y="35" text-anchor="middle" fill="#fff">أ</text>
+              <circle cx="366" cy="24" r="13" fill="#e8b33d" stroke="#fff" stroke-width="3"/>
+              <text x="366" y="29" text-anchor="middle" fill="#3a2a05">ب</text>
+            </g>
+            <path d="M47 26 Q200 -16 353 20" fill="none" stroke="#fff" stroke-width="3"
+                  stroke-dasharray="1 9" stroke-linecap="round" opacity=".85"/>
+          </svg>
+        </div>
       </div>
 
-      <div class="card">
+      <div class="card booking" id="bookingCard">
+        <h2>🚕 احجز مشوارك</h2>
         <div class="places">
+          <span class="dotcol"></span><span class="pin from"></span><span class="pin to"></span>
           <div>
             <label for="fromSel">من وين؟ (توصيل من الباب)</label>
             <select id="fromSel"></select>
@@ -290,10 +427,10 @@
         </div>
 
         <label style="margin-top:14px">نوع الرحلة</label>
-        <div class="seg c3" id="typeSeg">
-          <button type="button" data-type="shared" class="active"><span class="ico">👥</span>مقعد مشترك</button>
-          <button type="button" data-type="private"><span class="ico">🚘</span>سيارة خاصة</button>
-          <button type="button" data-type="monthly"><span class="ico">📅</span>اشتراك شهري</button>
+        <div class="tiles" id="typeSeg">
+          <button type="button" data-type="shared" class="active"><span class="ico">👥</span>مقعد مشترك<span class="from" id="tileShared">من 20 درهم</span></button>
+          <button type="button" data-type="private"><span class="ico">🚘</span>سيارة خاصة<span class="from" id="tilePrivate">من 45 درهم</span></button>
+          <button type="button" data-type="monthly"><span class="ico">📅</span>اشتراك شهري<span class="from" id="tileMonthly">من 720 / شهر</span></button>
         </div>
 
         <div class="row2">
@@ -347,6 +484,99 @@
           <div class="small">السائقون بيردوا عليك بعروض أسعار — اختر الأنسب</div>
         </div>
       </div>
+
+
+      <div class="sec-title">🔥 مسارات مشهورة <span class="more">اضغط واطلب على طول</span></div>
+      <div class="hscroll" id="popularRoutes">
+        <button type="button" class="routecard rc1" data-from="sharjah" data-to="deira">
+          <div class="cities">الشارقة ← دبي</div><div class="sub">الأكثر طلباً صباحاً</div>
+          <span class="pr">من 20 درهم</span></button>
+        <button type="button" class="routecard rc2" data-from="ajman" data-to="deira">
+          <div class="cities">عجمان ← دبي</div><div class="sub">مشوار الشغل اليومي</div>
+          <span class="pr">من 25 درهم</span></button>
+        <button type="button" class="routecard rc3" data-from="abudhabi" data-to="deira">
+          <div class="cities">أبوظبي ← دبي</div><div class="sub">بين العاصمة ودبي</div>
+          <span class="pr">من 60 درهم</span></button>
+        <button type="button" class="routecard rc4" data-from="rak" data-to="deira">
+          <div class="cities">رأس الخيمة ← دبي</div><div class="sub">مقاعد يومية متاحة</div>
+          <span class="pr">من 45 درهم</span></button>
+      </div>
+
+      <div class="sec-title">✨ خدمات سريعة</div>
+      <div class="svc" id="serviceTiles">
+        <button type="button" data-svc="airport"><span class="ico i1">✈️</span>مشوار مطار</button>
+        <button type="button" data-svc="ladies"><span class="ico i2">🌸</span>للسيدات</button>
+        <button type="button" data-svc="monthly"><span class="ico i3">📅</span>اشتراك شهري</button>
+        <button type="button" data-svc="private"><span class="ico i4">🚗</span>سيارة خاصة</button>
+      </div>
+
+      <div class="sec-title">🟢 سائقين قريبين منك <span class="more">متصلين الآن</span></div>
+      <div class="drvstrip">
+        <div class="drvmini">
+          <div class="avwrap"><div class="avatar">م</div><span class="on"></span></div>
+          <div class="nm">محمد الأمين</div><div class="rt">⭐ 4.9</div>
+          <div class="car">تويوتا كامري</div><span class="away">بعد 4 دقائق</span>
+        </div>
+        <div class="drvmini">
+          <div class="avwrap"><div class="avatar" style="background:linear-gradient(135deg,#c94f7c,#e88bb0)">أ</div><span class="on"></span></div>
+          <div class="nm">أم خالد 🌸</div><div class="rt">⭐ 5.0</div>
+          <div class="car">نيسان صني</div><span class="away">بعد 7 دقائق</span>
+        </div>
+        <div class="drvmini">
+          <div class="avwrap"><div class="avatar" style="background:linear-gradient(135deg,#0d4d6e,#1a86b8)">س</div><span class="on"></span></div>
+          <div class="nm">سامي حسن</div><div class="rt">⭐ 4.8</div>
+          <div class="car">هيونداي إلنترا</div><span class="away">بعد 3 دقائق</span>
+        </div>
+      </div>
+
+      <div class="trust">
+        <span>✅ سعر ثابت قبل المشوار</span><i>•</i>
+        <span>💵 الدفع كاش</span><i>•</i>
+        <span>📍 تتبع مباشر بالـGPS</span>
+      </div>
+
+      <div class="mapcard" id="mapCard" aria-hidden="true">
+        <svg viewBox="0 0 360 250" role="img" aria-label="خريطة تجريبية">
+          <rect width="360" height="250" fill="#e9f1ea"/>
+          <g fill="#d9e8dc">
+            <rect x="14" y="14" width="66" height="44" rx="6"/><rect x="150" y="10" width="80" height="40" rx="6"/>
+            <rect x="262" y="16" width="84" height="52" rx="6"/><rect x="18" y="150" width="70" height="58" rx="6"/>
+            <rect x="140" y="168" width="86" height="60" rx="6"/><rect x="268" y="150" width="78" height="66" rx="6"/>
+            <rect x="96" y="74" width="52" height="34" rx="6"/><rect x="222" y="88" width="56" height="36" rx="6"/>
+          </g>
+          <path d="M0 226 Q90 206 170 224 T360 214 V250 H0 Z" fill="#cfe6f2"/>
+          <g stroke="#ffffff" stroke-width="13" stroke-linecap="round">
+            <path d="M-6 70 H366"/><path d="M-6 140 H366"/>
+            <path d="M96 -6 V256"/><path d="M244 -6 V256"/>
+            <path d="M-6 218 Q120 196 240 210 T366 196" fill="none"/>
+          </g>
+          <g stroke="#f4cf7a" stroke-width="2" stroke-dasharray="8 7">
+            <path d="M-6 70 H366"/><path d="M-6 140 H366"/>
+            <path d="M96 -6 V256"/><path d="M244 -6 V256"/>
+          </g>
+          <path id="routePath" d="M58 196 L96 140 L96 70 L244 70 L244 118 L306 118"
+                fill="none" stroke="#0c7a55" stroke-width="5" stroke-linecap="round"
+                stroke-linejoin="round" stroke-dasharray="1 10"/>
+          <path d="M58 196 L96 140 L96 70 L244 70 L244 118 L306 118"
+                fill="none" stroke="#0c7a55" stroke-width="5" stroke-linecap="round"
+                stroke-linejoin="round" opacity=".28"/>
+          <g font-family="Tahoma,Arial" font-size="11" font-weight="bold">
+            <circle cx="58" cy="196" r="11" fill="#0c7a55" stroke="#fff" stroke-width="3"/>
+            <text x="58" y="200" text-anchor="middle" fill="#fff">أ</text>
+            <circle cx="306" cy="118" r="11" fill="#e8b33d" stroke="#fff" stroke-width="3"/>
+            <text x="306" y="122" text-anchor="middle" fill="#3a2a05">ب</text>
+          </g>
+          <g id="carMarker" transform="translate(58,196)">
+            <circle r="15" fill="#10231c" stroke="#fff" stroke-width="3"/>
+            <text y="5" text-anchor="middle" font-size="14">🚕</text>
+          </g>
+        </svg>
+        <div class="mapoverlay"><span class="gps">📍 تتبع مباشر</span>
+          <span id="mapRoute">المجاز — الشارقة ← ديرة — دبي</span>
+          <span class="sum" id="mapSummary">— كم • — دقيقة</span>
+        </div>
+      </div>
+
 
       <div class="card offers" id="offersCard">
         <h2>💬 عروض السائقين <span class="pill gold">السعر ثابت — بدون زيادة</span></h2>
@@ -533,7 +763,8 @@
     {id:"abudhabi",name:"الكورنيش — أبوظبي", x:-95,y:55},
     {id:"rak",     name:"رأس الخيمة — النخيل",x:78,y:-38},
     {id:"fujairah",name:"الفجيرة — المدينة", x:105,y:30},
-    {id:"uaq",     name:"أم القيوين",        x:58, y:-8}
+    {id:"uaq",     name:"أم القيوين",        x:58, y:-8},
+    {id:"airport", name:"مطار دبي الدولي ✈️", x:20, y:18}
   ];
   function $(id){return document.getElementById(id);}
   function place(id){for(var i=0;i<PLACES.length;i++)if(PLACES[i].id===id)return PLACES[i];return PLACES[0];}
@@ -556,6 +787,7 @@
       btn.classList.add("active");
       document.querySelectorAll(".tab").forEach(function(s){s.classList.remove("active");});
       $(btn.getAttribute("data-tab")).classList.add("active");
+      document.body.classList.toggle("home", btn.getAttribute("data-tab")==="tab-order");
       window.scrollTo(0,0);
     });
   });
@@ -594,10 +826,15 @@
   $("postFrom").value="sharjah"; $("postTo").value="deira";
 
   var current={km:0,mins:0,base:0,total:0,unit:""};
-  function priceFor(type,base){
-    var seat=Math.max(10,Math.round(base*0.45));
+  var SEAT_PRICE={"deira|sharjah":20,"ajman|deira":25,"abudhabi|deira":60,"deira|rak":45};
+  function seatPrice(a,b,km){
+    var key=[a,b].sort().join("|");
+    if(SEAT_PRICE[key]) return SEAT_PRICE[key];
+    return Math.max(10,Math.round(6+km*0.7));
+  }
+  function priceFor(type,seat){
     if(type==="shared")  return seat;
-    if(type==="private") return base;
+    if(type==="private") return Math.round(seat*2.25);
     return Math.round(seat*36/10)*10; /* monthly, per seat */
   }
   function updateFare(){
@@ -606,7 +843,7 @@
     }
     var a=place(fromSel.value), b=place(toSel.value);
     current.km=distKm(a,b);
-    current.base=Math.round(10 + current.km*2.2);
+    current.base=seatPrice(fromSel.value,toSel.value,current.km);
     current.mins=Math.round(current.km*1.6)+6;
     var unit=priceFor(state.type,current.base);
     current.total = (state.type==="private") ? unit : unit*state.seats;
@@ -617,6 +854,11 @@
                                "اشتراك شهري ذهاب وعودة • كاش";
     $("farePrice").textContent=current.total.toLocaleString("en")+" "+current.unit;
     $("fareMeta").innerHTML=current.km+" كم تقريباً<br>"+current.mins+" دقيقة تقريباً";
+    $("tileShared").textContent="من "+priceFor("shared",current.base)+" درهم";
+    $("tilePrivate").textContent="من "+priceFor("private",current.base)+" درهم";
+    $("tileMonthly").textContent="من "+priceFor("monthly",current.base).toLocaleString("en")+" / شهر";
+    $("mapRoute").textContent=a.name+" ← "+b.name;
+    $("mapSummary").textContent=current.km+" كم • "+current.mins+" دقيقة • "+current.total.toLocaleString("en")+" "+current.unit;
   }
   fromSel.addEventListener("change",updateFare);
   toSel.addEventListener("change",updateFare);
@@ -656,6 +898,45 @@
     {route:"أم القيوين ← المجاز — الشارقة", when:"زبونة: نورة • للسيدات فقط", amount:680, unit:"درهم / شهر"}
   ]);
 
+
+  /* ---- popular routes & service tiles ---- */
+  function setSeg(id,attr,val){
+    $(id).querySelectorAll("button").forEach(function(b){
+      if(b.getAttribute(attr)===val) b.click();
+    });
+  }
+  $("popularRoutes").querySelectorAll(".routecard").forEach(function(card){
+    card.addEventListener("click",function(){
+      fromSel.value=card.getAttribute("data-from");
+      toSel.value=card.getAttribute("data-to");
+      setSeg("typeSeg","data-type","shared");
+      updateFare();
+      $("bookingCard").scrollIntoView({behavior:"smooth",block:"start"});
+      toast("🚕 "+place(fromSel.value).name+" ← "+place(toSel.value).name+" • من "+current.total+" درهم");
+    });
+  });
+  $("serviceTiles").querySelectorAll("button").forEach(function(tile){
+    tile.addEventListener("click",function(){
+      var svc=tile.getAttribute("data-svc");
+      if(svc==="airport"){
+        toSel.value="airport"; setSeg("typeSeg","data-type","private"); updateFare();
+        toast("✈️ مشوار مطار — سيارة خاصة لباب الصالة");
+      }else if(svc==="ladies"){
+        var t=$("ladiesToggle"); t.checked=true;
+        t.dispatchEvent(new Event("change")); updateFare();
+        toast("🌸 رحلات للسيدات فقط مفعّلة");
+      }else if(svc==="monthly"){
+        setSeg("typeSeg","data-type","monthly");
+        setSeg("repeatSeg","data-repeat","شهري");
+        toast("📅 اشتراك شهري — مقعدك محجوز كل يوم");
+      }else if(svc==="private"){
+        setSeg("typeSeg","data-type","private");
+        toast("🚗 سيارة خاصة — المشوار كله ليك");
+      }
+      $("bookingCard").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+
   /* ---- broadcast + offers ---- */
   var DRIVERS=[
     {name:"محمد الأمين", rating:"4.9", car:"تويوتا كامري بيضاء", plate:"دبي 12345", eta:4, seats:2, ladies:false, factor:0.9},
@@ -668,6 +949,7 @@
     orderBtn.disabled=true; orderBtn.textContent="جاري إرسال الطلب…";
     $("driverCard").classList.remove("show");
     $("offersCard").classList.remove("show");
+    $("mapCard").style.display="block";
     $("offersList").innerHTML="";
     var st=$("statusBox"); st.classList.add("show");
     $("statusTitle").textContent="تم إرسال طلبك إلى 24 سائقاً…";
@@ -676,6 +958,7 @@
     setTimeout(function(){
       st.classList.remove("show");
       $("offersCard").classList.add("show");
+      $("offersCard").scrollIntoView({behavior:"smooth",block:"start"});
       toast("💬 وصلتك عروض من السائقين");
       DRIVERS.forEach(function(d,i){
         setTimeout(function(){ addOffer(d,i); }, 450*(i+1));
@@ -710,6 +993,7 @@
     $("cfSub").innerHTML=esc(d.car)+"<br>لوحة: "+esc(d.plate);
     $("cfPrice").textContent=price.toLocaleString("en")+" "+current.unit+" كاش";
     $("driverCard").classList.add("show");
+    $("mapCard").scrollIntoView({behavior:"smooth",block:"start"});
     $("driverMsg").textContent="تم الاتفاق على السعر — السائق في الطريق إليك";
     toast("✅ تم تأكيد رحلتك مع "+d.name);
     seedChat(d);
