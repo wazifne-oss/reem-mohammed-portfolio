@@ -1,51 +1,68 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>وكالة الفحل لخدمات الشحن الجوي — نموذج تطبيق</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,sans-serif}body{margin:0;background:#160404;color:#241612}
-.phone{max-width:430px;margin:0 auto;background:#fff8f2;min-height:100vh;position:relative;padding-bottom:96px;box-shadow:0 0 40px #0009}
-.demo{background:#fbbf24;color:#451a03;text-align:center;padding:8px;font-size:13px;font-weight:900;position:sticky;top:0;z-index:30}
-.hero{background:linear-gradient(155deg,#450a0a,#b91c1c 52%,#dc2626 78%,#92400e);color:#fff;padding:20px 18px 58px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
-.hero:after{content:"✈";position:absolute;left:-14px;bottom:-38px;font-size:160px;opacity:.13;transform:rotate(-18deg)}
-.hero:before{content:"";position:absolute;inset:auto -40px -70px auto;width:220px;height:220px;border:28px solid #fbbf2433;border-radius:50%}
+*{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,sans-serif}body{margin:0;background:#eaf4fb;color:#0b2239}
+.phone{max-width:430px;margin:0 auto;background:#ffffff;min-height:100vh;position:relative;padding-bottom:96px;box-shadow:0 0 24px #0002}
+.demo{background:#38bdf8;color:#062a4a;text-align:center;padding:8px;font-size:13px;font-weight:900;position:sticky;top:0;z-index:30}
+.hero{background:linear-gradient(180deg,#ffffff,#f0f9ff);color:#062a4a;border-bottom:3px solid #0ea5e9;padding:20px 18px 58px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.hero:after{content:"✈";position:absolute;left:-14px;bottom:-38px;font-size:160px;opacity:.05;transform:rotate(-18deg)}
+.hero:before{content:"";position:absolute;inset:auto -40px -70px auto;width:220px;height:220px;border:28px solid #38bdf833;border-radius:50%}
 .top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}.logo{display:flex;gap:10px;align-items:center}
-.globe{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#d97706 48%,#7a0d0d);display:grid;place-items:center;font-size:29px;border:3px solid #fbbf24}
-.logo b{font-size:21px}.logo small{display:block;color:#fde68a;font-weight:700}
-.bell{background:#ffffff2b;border:1px solid #ffffff55;color:#fff;width:44px;height:44px;border-radius:50%;font-size:20px;position:relative;cursor:pointer}.bell i{position:absolute;top:4px;left:5px;background:#fbbf24;color:#7a0d0d;border-radius:50%;width:18px;height:18px;font-size:11px;font-style:normal;font-weight:900;display:grid;place-items:center}
-h1{font-size:30px;margin:24px 0 7px;line-height:1.35;position:relative;z-index:2}.hero p{color:#fee2e2;margin:0;position:relative;z-index:2;font-size:15px}
-.chips{display:flex;gap:7px;margin-top:14px;position:relative;z-index:2;flex-wrap:wrap}.chip{background:#00000033;border:1px solid #fbbf2466;color:#fde68a;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800}
-.trackbox{margin:-40px 16px 0;background:#fff;border-radius:22px;padding:16px;box-shadow:0 14px 34px #7a0d0d33;position:relative;z-index:3;border-top:5px solid #f59e0b}
-.trackbox label{font-size:14px;font-weight:900;color:#7a0d0d}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
-input,select,textarea{width:100%;padding:13px;border:1.5px solid #e7e5e4;border-radius:13px;font-size:15px;background:#fff;margin:5px 0 10px;color:#241612}
-input:focus,select:focus,textarea:focus{outline:2px solid #f59e0b;border-color:#f59e0b}
-.btn{background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;border:0;padding:14px;border-radius:14px;font-size:16px;font-weight:900;width:100%;cursor:pointer}
-.btn.gold{background:linear-gradient(135deg,#b45309,#f59e0b)}.btn.ghost{background:#fff;color:#b91c1c;border:1.5px solid #fecaca}.btn.green{background:linear-gradient(135deg,#15803d,#22c55e)}
-.hint{font-size:12px;color:#a8a29e;margin-top:7px;text-align:center}
-.result{display:none;margin-top:13px;background:linear-gradient(135deg,#fff7ed,#fef2f2);border:1.5px solid #fed7aa;border-radius:16px;padding:14px}
+.globe{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7dd3fc,#0d9488 48%,#062a4a);display:grid;place-items:center;font-size:29px;border:3px solid #38bdf8}
+.logo b{font-size:21px}.logo small{display:block;color:#0f766e;font-weight:700}
+.bell{background:#fff;border:1.5px solid #bae6fd;color:#0369a1;width:44px;height:44px;border-radius:50%;font-size:20px;position:relative;cursor:pointer}.bell i{position:absolute;top:4px;left:5px;background:#38bdf8;color:#062a4a;border-radius:50%;width:18px;height:18px;font-size:11px;font-style:normal;font-weight:900;display:grid;place-items:center}
+h1{font-size:30px;margin:24px 0 7px;line-height:1.35;position:relative;z-index:2}.hero p{color:#475569;margin:0;position:relative;z-index:2;font-size:15px}
+.chips{display:flex;gap:7px;margin-top:14px;position:relative;z-index:2;flex-wrap:wrap}.chip{background:#e0f2fe;border:1px solid #0ea5e9;color:#075985;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.trackbox{margin:-40px 16px 0;background:#fff;border-radius:22px;padding:16px;box-shadow:0 14px 34px #062a4a33;position:relative;z-index:3;border-top:5px solid #0ea5e9}
+.trackbox label{font-size:14px;font-weight:900;color:#062a4a}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+input,select,textarea{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:13px;font-size:15px;background:#fff;margin:5px 0 10px;color:#0b2239}
+input:focus,select:focus,textarea:focus{outline:2px solid #0ea5e9;border-color:#0ea5e9}
+.btn{background:linear-gradient(135deg,#083a63,#0284c7);color:#fff;border:0;padding:14px;border-radius:14px;font-size:16px;font-weight:900;width:100%;cursor:pointer}
+.btn.gold{background:linear-gradient(135deg,#0f766e,#0ea5e9)}.btn.ghost{background:#fff;color:#0369a1;border:1.5px solid #bae6fd}.btn.green{background:linear-gradient(135deg,#15803d,#22c55e)}
+.hint{font-size:12px;color:#94a3b8;margin-top:7px;text-align:center}
+.result{display:none;margin-top:13px;background:linear-gradient(135deg,#f0f9ff,#f0f9ff);border:1.5px solid #99f6e4;border-radius:16px;padding:14px}
 .result.on{display:block}
-main{padding:16px}.sec{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 11px}.sec b{font-size:18px}.sec span{color:#b91c1c;font-size:13px;font-weight:800;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tile{background:#fff;border-radius:18px;padding:15px 3px;text-align:center;box-shadow:0 4px 14px #0000000d;cursor:pointer;border:1px solid #fff1e6}.tile:active{transform:scale(.97)}.tile div{font-size:28px;margin-bottom:5px}.tile span{font-size:12px;font-weight:800;line-height:1.3;display:block}
-.promo{background:linear-gradient(115deg,#451a03,#92400e 60%,#b91c1c);color:#fff;border-radius:21px;padding:18px;margin-top:17px;position:relative;overflow:hidden}
-.promo:after{content:"🎁";position:absolute;left:10px;bottom:-12px;font-size:72px;opacity:.25}.promo b{font-size:19px}.promo p{color:#fde68a;margin:6px 0 11px;max-width:82%}.promo button{background:#fbbf24;color:#451a03;border:0;padding:9px 16px;border-radius:99px;font-weight:900;cursor:pointer}
-.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 5px 18px #0000000f;margin-bottom:12px;border:1px solid #fff1e6}
-.ship{display:flex;justify-content:space-between;align-items:start;gap:8px}.id{font-weight:900;color:#7a0d0d;direction:ltr;unicode-bidi:embed}.muted{color:#78716c;font-size:13px;line-height:1.6}
-.pill{background:#fef3c7;color:#92400e;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:900;white-space:nowrap}.pill.green{background:#dcfce7;color:#166534}.pill.blue{background:#dbeafe;color:#1d4ed8}.pill.red{background:#fee2e2;color:#991b1b}
-.progress{height:9px;background:#f5f5f4;border-radius:99px;margin:14px 0 8px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#dc2626);border-radius:99px}
-.route{display:flex;justify-content:space-between;align-items:center;font-weight:900}.route .plane{color:#d97706;font-size:18px}
+main{padding:16px}.sec{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 11px}.sec b{font-size:18px}.sec span{color:#0369a1;font-size:13px;font-weight:800;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tile{background:#fff;border-radius:18px;padding:15px 3px;text-align:center;box-shadow:0 4px 14px #0000000d;cursor:pointer;border:1px solid #e0f2fe}.tile:active{transform:scale(.97)}.tile div{font-size:28px;margin-bottom:5px}.tile span{font-size:12px;font-weight:800;line-height:1.3;display:block}
+.promo{background:#f0fdfa;border:1.5px solid #0ea5e9;color:#062a4a;border-radius:21px;padding:18px;margin-top:17px;position:relative;overflow:hidden}
+.promo:after{content:"🎁";position:absolute;left:10px;bottom:-12px;font-size:72px;opacity:.25}.promo b{font-size:19px}.promo p{color:#475569;margin:6px 0 11px;max-width:82%}.promo button{background:#38bdf8;color:#062a4a;border:0;padding:9px 16px;border-radius:99px;font-weight:900;cursor:pointer}
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 5px 18px #0000000f;margin-bottom:12px;border:1px solid #e0f2fe}
+.ship{display:flex;justify-content:space-between;align-items:start;gap:8px}.id{font-weight:900;color:#062a4a;direction:ltr;unicode-bidi:embed}.muted{color:#64748b;font-size:13px;line-height:1.6}
+.pill{background:#e0f2fe;color:#075985;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:900;white-space:nowrap}.pill.green{background:#dcfce7;color:#166534}.pill.blue{background:#dbeafe;color:#1d4ed8}.pill.red{background:#e0f2fe;color:#083a63}
+.progress{height:9px;background:#f1f5f9;border-radius:99px;margin:14px 0 8px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#0ea5e9,#0284c7);border-radius:99px}
+.route{display:flex;justify-content:space-between;align-items:center;font-weight:900}.route .plane{color:#0d9488;font-size:18px}
 .screen{display:none}.screen.on{display:block}
-.timeline{margin:10px 8px 0 0;border-right:3px solid #fecaca;padding-right:19px}.tl{position:relative;padding:0 0 18px}.tl:before{content:"";position:absolute;right:-28px;top:3px;width:15px;height:15px;border-radius:50%;background:#d6d3d1;border:3px solid #fff}.tl.done:before{background:#16a34a}.tl.now:before{background:#dc2626;box-shadow:0 0 0 6px #fecaca}.tl b{display:block}.tl span{color:#78716c;font-size:13px}
-.note{background:#fffbeb;border:1.5px dashed #f59e0b;color:#92400e;border-radius:13px;padding:11px;font-size:13px;margin:10px 0;line-height:1.7}
-.price{font-size:30px;font-weight:900;color:#7a0d0d;text-align:center;margin:8px 0}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 6px;border-bottom:1px solid #f5f5f4;text-align:right}th{color:#78716c;font-size:12px}td:last-child{font-weight:900;color:#7a0d0d}
-.notif{display:flex;gap:11px;align-items:flex-start}.notif .ic{width:46px;height:46px;border-radius:15px;background:#fee2e2;display:grid;place-items:center;font-size:22px;flex:none}
-.loc{display:flex;gap:12px;align-items:flex-start}.loc .ic{width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,#fef3c7,#fee2e2);display:grid;place-items:center;font-size:24px;flex:none}
-.menuitem{display:flex;justify-content:space-between;align-items:center;padding:15px 4px;border-bottom:1px solid #f5f5f4;cursor:pointer;font-weight:800}.menuitem:last-child{border:0}.menuitem span{color:#a8a29e}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);background:#fff;border-top:1px solid #f0e6dd;display:grid;grid-template-columns:1fr 1fr 1.15fr 1fr 1fr;padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -6px 24px #0001}
-nav button{background:none;border:0;font-size:11px;color:#78716c;cursor:pointer;padding:4px 0}nav button div{font-size:22px;line-height:1.15}nav button.on{color:#b91c1c;font-weight:900}
-nav .cta{margin-top:-26px}nav .cta div{width:58px;height:58px;margin:0 auto 2px;border-radius:50%;background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;display:grid;place-items:center;font-size:29px;border:4px solid #fff8f2;box-shadow:0 9px 22px #b91c1c66}
+.timeline{margin:10px 8px 0 0;border-right:3px solid #bae6fd;padding-right:19px}.tl{position:relative;padding:0 0 18px}.tl:before{content:"";position:absolute;right:-28px;top:3px;width:15px;height:15px;border-radius:50%;background:#cbd5e1;border:3px solid #fff}.tl.done:before{background:#16a34a}.tl.now:before{background:#0284c7;box-shadow:0 0 0 6px #bae6fd}.tl b{display:block}.tl span{color:#64748b;font-size:13px}
+.note{background:#f0fdfa;border:1.5px dashed #0ea5e9;color:#075985;border-radius:13px;padding:11px;font-size:13px;margin:10px 0;line-height:1.7}
+.price{font-size:30px;font-weight:900;color:#062a4a;text-align:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 6px;border-bottom:1px solid #f1f5f9;text-align:right}th{color:#64748b;font-size:12px}td:last-child{font-weight:900;color:#062a4a}
+.notif{display:flex;gap:11px;align-items:flex-start}.notif .ic{width:46px;height:46px;border-radius:15px;background:#e0f2fe;display:grid;place-items:center;font-size:22px;flex:none}
+.loc{display:flex;gap:12px;align-items:flex-start}.loc .ic{width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,#e0f2fe,#e0f2fe);display:grid;place-items:center;font-size:24px;flex:none}
+.menuitem{display:flex;justify-content:space-between;align-items:center;padding:15px 4px;border-bottom:1px solid #f1f5f9;cursor:pointer;font-weight:800}.menuitem:last-child{border:0}.menuitem span{color:#94a3b8}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);background:#fff;border-top:1px solid #dbeafe;display:grid;grid-template-columns:1fr 1fr 1.15fr 1fr 1fr;padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -6px 24px #0001}
+nav button{background:none;border:0;font-size:11px;color:#64748b;cursor:pointer;padding:4px 0}nav button div{font-size:22px;line-height:1.15}nav button.on{color:#0369a1;font-weight:900}
+nav .cta{margin-top:-26px}nav .cta div{width:58px;height:58px;margin:0 auto 2px;border-radius:50%;background:linear-gradient(135deg,#083a63,#0284c7);color:#fff;display:grid;place-items:center;font-size:29px;border:4px solid #ffffff;box-shadow:0 9px 22px #0369a166}
 .wa{position:fixed;bottom:104px;left:max(14px,calc(50% - 201px));background:#22c55e;color:#fff;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:27px;text-decoration:none;box-shadow:0 8px 22px #0004;z-index:19}
-.toast{position:fixed;bottom:180px;left:50%;transform:translateX(-50%);background:#241612;color:#fff;padding:12px 18px;border-radius:99px;display:none;z-index:40;font-weight:800;white-space:nowrap;max-width:92vw}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#fff;border-radius:17px;padding:14px 4px;text-align:center;box-shadow:0 4px 14px #0000000d}.stat div{font-size:24px}.stat b{display:block;font-size:19px;color:#7a0d0d}.stat span{font-size:12px;color:#78716c;font-weight:700}
+.toast{position:fixed;bottom:180px;left:50%;transform:translateX(-50%);background:#0b2239;color:#fff;padding:12px 18px;border-radius:99px;display:none;z-index:40;font-weight:800;white-space:nowrap;max-width:92vw}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#fff;border-radius:17px;padding:14px 4px;text-align:center;box-shadow:0 4px 14px #0000000d}.stat div{font-size:24px}.stat b{display:block;font-size:19px;color:#062a4a}.stat span{font-size:12px;color:#64748b;font-weight:700}
 a{text-decoration:none}
+
+/* v3 palette: sea / aviation / ports */
+body{background:linear-gradient(180deg,#dbeafe,#e0f2fe 40%,#f0fdfa)}
+.demo{background:#d4a017;color:#062a4a}
+.hero{background:linear-gradient(160deg,#041e36 0%,#062a4a 45%,#075985 78%,#0d9488 130%);color:#fff;border-bottom:3px solid #d4a017}
+.hero h1{color:#fff}.hero p{color:#dbeafe}
+.hero:before{border-color:#38bdf833}.hero:after{opacity:.12;color:#bae6fd}
+.logo b{color:#fff}.logo small{color:#facc15}
+.globe{background:radial-gradient(circle at 35% 30%,#7dd3fc,#0284c7 48%,#062a4a);border-color:#d4a017}
+.bell{border-color:#bae6fd;color:#0369a1}.bell i{background:#d4a017;color:#062a4a}
+.chip{background:#ffffff22;border-color:#7dd3fc88;color:#e0f2fe}
+.trackbox{border-top-color:#d4a017;box-shadow:0 14px 34px #062a4a33}
+.btn{background:linear-gradient(135deg,#075985,#0ea5e9)}
+.btn.gold{background:linear-gradient(135deg,#0f766e,#14b8a6)}
+.btn.green{background:linear-gradient(135deg,#0d9488,#2dd4bf)}
+.promo{background:linear-gradient(135deg,#f0f9ff,#f0fdfa);border-color:#7dd3fc;color:#062a4a}
+main{background:#ffffff}
 </style></head><body><div class="phone">
 <div class="demo">نموذج تجريبي — كل البيانات والأسعار للتوضيح فقط</div>
 
@@ -151,11 +168,11 @@ a{text-decoration:none}
 <!-- MORE + ADMIN -->
 <section class="screen" id="more"><header class="hero"><h1>المزيد ☰</h1><p>حسابك، فروعنا، وإدارة الوكالة.</p></header><main>
 <div class="card">
-<div class="menuitem" onclick="go('notif')"><span style="color:#241612">🔔 الإشعارات</span><span>٣ جديدة ›</span></div>
-<div class="menuitem" onclick="go('locations')"><span style="color:#241612">🏢 فروعنا ومواقعنا</span><span>›</span></div>
-<div class="menuitem" onclick="go('rates')"><span style="color:#241612">🧮 الأسعار والحاسبة</span><span>›</span></div>
-<div class="menuitem" onclick="openWA('مرحباً وكالة الفحل، عندي استفسار')"><span style="color:#241612">💬 تواصل واتساب</span><span dir="ltr">+249115835105</span></div>
-<div class="menuitem" onclick="toast('صفحة الشروط والأحكام (تجريبي)')"><span style="color:#241612">📜 الشروط والأحكام</span><span>›</span></div>
+<div class="menuitem" onclick="go('notif')"><span style="color:#0b2239">🔔 الإشعارات</span><span>٣ جديدة ›</span></div>
+<div class="menuitem" onclick="go('locations')"><span style="color:#0b2239">🏢 فروعنا ومواقعنا</span><span>›</span></div>
+<div class="menuitem" onclick="go('rates')"><span style="color:#0b2239">🧮 الأسعار والحاسبة</span><span>›</span></div>
+<div class="menuitem" onclick="openWA('مرحباً وكالة الفحل، عندي استفسار')"><span style="color:#0b2239">💬 تواصل واتساب</span><span dir="ltr">+249115835105</span></div>
+<div class="menuitem" onclick="toast('صفحة الشروط والأحكام (تجريبي)')"><span style="color:#0b2239">📜 الشروط والأحكام</span><span>›</span></div>
 </div>
 
 <div class="sec"><b>لوحة إدارة الوكالة 🛠️</b><span class="pill red">للوكالة فقط</span></div>
