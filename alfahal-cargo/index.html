@@ -1,141 +1,228 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>وكالة الفحل لخدمات الشحن الجوي — نموذج تطبيق</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,sans-serif}body{margin:0;background:#1a0505;color:#241612}
-.phone{max-width:430px;margin:0 auto;background:#fff8f2;min-height:100vh;position:relative;padding-bottom:86px;box-shadow:0 0 40px #0008}
-.hero{background:linear-gradient(160deg,#7a0d0d,#b91c1c 55%,#7a0d0d);color:#fff;padding:22px 18px 54px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
-.hero:after{content:"✈";position:absolute;left:-10px;bottom:-30px;font-size:150px;opacity:.12;transform:rotate(-20deg)}
-.top{display:flex;justify-content:space-between;align-items:center}.logo{display:flex;gap:10px;align-items:center}
-.globe{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#d97706 45%,#7a0d0d);display:grid;place-items:center;font-size:28px;border:3px solid #fbbf24}
-.logo b{font-size:20px}.logo small{display:block;color:#fde68a}
-.bell{background:#ffffff26;border:0;color:#fff;width:42px;height:42px;border-radius:50%;font-size:20px;position:relative}.bell i{position:absolute;top:6px;left:8px;background:#fbbf24;color:#7a0d0d;border-radius:50%;width:17px;height:17px;font-size:11px;font-style:normal;font-weight:800}
-h1{font-size:27px;margin:22px 0 6px;line-height:1.35}.hero p{color:#fee2e2;margin:0}
-.demo{background:#fef3c7;color:#92400e;text-align:center;padding:8px;font-size:13px;font-weight:700}
-.search{margin:-34px 16px 0;background:#fff;border-radius:18px;padding:14px;box-shadow:0 10px 28px #7a0d0d26;position:relative;z-index:2}
-.search label{font-size:13px;color:#78716c}.row{display:flex;gap:8px}.row>*{flex:1}
-input,select,textarea{width:100%;padding:13px;border:1.5px solid #e7e5e4;border-radius:13px;font-size:15px;background:#fff;margin:5px 0 10px}
-.btn{background:linear-gradient(135deg,#b91c1c,#dc2626);color:#fff;border:0;padding:14px;border-radius:14px;font-size:16px;font-weight:800;width:100%;cursor:pointer}
-.btn.gold{background:linear-gradient(135deg,#d97706,#f59e0b)}.btn.ghost{background:#fff;color:#b91c1c;border:1.5px solid #fecaca}
-main{padding:16px}.sec{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px}.sec b{font-size:18px}.sec span{color:#b91c1c;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tile{background:#fff;border-radius:17px;padding:14px 4px;text-align:center;box-shadow:0 4px 14px #0000000d;cursor:pointer}.tile div{font-size:27px}.tile span{font-size:12px;font-weight:700}
-.banner{background:linear-gradient(120deg,#451a03,#92400e);color:#fff;border-radius:20px;padding:18px;margin-top:16px}.banner b{font-size:19px}.banner p{color:#fde68a;margin:5px 0 0}
-.card{background:#fff;border-radius:19px;padding:16px;box-shadow:0 5px 18px #0000000f;margin-bottom:12px}
-.ship{display:flex;justify-content:space-between;align-items:start}.id{font-weight:900;color:#7a0d0d}.muted{color:#78716c;font-size:13px}
-.pill{background:#fef3c7;color:#92400e;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800}.pill.green{background:#dcfce7;color:#166534}.pill.blue{background:#dbeafe;color:#1d4ed8}
-.progress{height:8px;background:#f5f5f4;border-radius:99px;margin:13px 0 7px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#d97706,#dc2626);border-radius:99px}
-.route{display:flex;justify-content:space-between;font-weight:800}.route span{color:#b91c1c}
+*{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,sans-serif}body{margin:0;background:#160404;color:#241612}
+.phone{max-width:430px;margin:0 auto;background:#fff8f2;min-height:100vh;position:relative;padding-bottom:96px;box-shadow:0 0 40px #0009}
+.demo{background:#fbbf24;color:#451a03;text-align:center;padding:8px;font-size:13px;font-weight:900;position:sticky;top:0;z-index:30}
+.hero{background:linear-gradient(155deg,#450a0a,#b91c1c 52%,#dc2626 78%,#92400e);color:#fff;padding:20px 18px 58px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.hero:after{content:"✈";position:absolute;left:-14px;bottom:-38px;font-size:160px;opacity:.13;transform:rotate(-18deg)}
+.hero:before{content:"";position:absolute;inset:auto -40px -70px auto;width:220px;height:220px;border:28px solid #fbbf2433;border-radius:50%}
+.top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}.logo{display:flex;gap:10px;align-items:center}
+.globe{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#d97706 48%,#7a0d0d);display:grid;place-items:center;font-size:29px;border:3px solid #fbbf24}
+.logo b{font-size:21px}.logo small{display:block;color:#fde68a;font-weight:700}
+.bell{background:#ffffff2b;border:1px solid #ffffff55;color:#fff;width:44px;height:44px;border-radius:50%;font-size:20px;position:relative;cursor:pointer}.bell i{position:absolute;top:4px;left:5px;background:#fbbf24;color:#7a0d0d;border-radius:50%;width:18px;height:18px;font-size:11px;font-style:normal;font-weight:900;display:grid;place-items:center}
+h1{font-size:30px;margin:24px 0 7px;line-height:1.35;position:relative;z-index:2}.hero p{color:#fee2e2;margin:0;position:relative;z-index:2;font-size:15px}
+.chips{display:flex;gap:7px;margin-top:14px;position:relative;z-index:2;flex-wrap:wrap}.chip{background:#00000033;border:1px solid #fbbf2466;color:#fde68a;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.trackbox{margin:-40px 16px 0;background:#fff;border-radius:22px;padding:16px;box-shadow:0 14px 34px #7a0d0d33;position:relative;z-index:3;border-top:5px solid #f59e0b}
+.trackbox label{font-size:14px;font-weight:900;color:#7a0d0d}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+input,select,textarea{width:100%;padding:13px;border:1.5px solid #e7e5e4;border-radius:13px;font-size:15px;background:#fff;margin:5px 0 10px;color:#241612}
+input:focus,select:focus,textarea:focus{outline:2px solid #f59e0b;border-color:#f59e0b}
+.btn{background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;border:0;padding:14px;border-radius:14px;font-size:16px;font-weight:900;width:100%;cursor:pointer}
+.btn.gold{background:linear-gradient(135deg,#b45309,#f59e0b)}.btn.ghost{background:#fff;color:#b91c1c;border:1.5px solid #fecaca}.btn.green{background:linear-gradient(135deg,#15803d,#22c55e)}
+.hint{font-size:12px;color:#a8a29e;margin-top:7px;text-align:center}
+.result{display:none;margin-top:13px;background:linear-gradient(135deg,#fff7ed,#fef2f2);border:1.5px solid #fed7aa;border-radius:16px;padding:14px}
+.result.on{display:block}
+main{padding:16px}.sec{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 11px}.sec b{font-size:18px}.sec span{color:#b91c1c;font-size:13px;font-weight:800;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tile{background:#fff;border-radius:18px;padding:15px 3px;text-align:center;box-shadow:0 4px 14px #0000000d;cursor:pointer;border:1px solid #fff1e6}.tile:active{transform:scale(.97)}.tile div{font-size:28px;margin-bottom:5px}.tile span{font-size:12px;font-weight:800;line-height:1.3;display:block}
+.promo{background:linear-gradient(115deg,#451a03,#92400e 60%,#b91c1c);color:#fff;border-radius:21px;padding:18px;margin-top:17px;position:relative;overflow:hidden}
+.promo:after{content:"🎁";position:absolute;left:10px;bottom:-12px;font-size:72px;opacity:.25}.promo b{font-size:19px}.promo p{color:#fde68a;margin:6px 0 11px;max-width:82%}.promo button{background:#fbbf24;color:#451a03;border:0;padding:9px 16px;border-radius:99px;font-weight:900;cursor:pointer}
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 5px 18px #0000000f;margin-bottom:12px;border:1px solid #fff1e6}
+.ship{display:flex;justify-content:space-between;align-items:start;gap:8px}.id{font-weight:900;color:#7a0d0d;direction:ltr;unicode-bidi:embed}.muted{color:#78716c;font-size:13px;line-height:1.6}
+.pill{background:#fef3c7;color:#92400e;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:900;white-space:nowrap}.pill.green{background:#dcfce7;color:#166534}.pill.blue{background:#dbeafe;color:#1d4ed8}.pill.red{background:#fee2e2;color:#991b1b}
+.progress{height:9px;background:#f5f5f4;border-radius:99px;margin:14px 0 8px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#dc2626);border-radius:99px}
+.route{display:flex;justify-content:space-between;align-items:center;font-weight:900}.route .plane{color:#d97706;font-size:18px}
 .screen{display:none}.screen.on{display:block}
-.timeline{margin:8px 8px 0 0;border-right:3px solid #fecaca;padding-right:18px}.tl{position:relative;padding:0 0 18px}.tl:before{content:"";position:absolute;right:-27px;top:3px;width:15px;height:15px;border-radius:50%;background:#d6d3d1;border:3px solid #fff}.tl.done:before{background:#16a34a}.tl.now:before{background:#dc2626;box-shadow:0 0 0 5px #fecaca}.tl b{display:block}.tl span{color:#78716c;font-size:13px}
-.note{background:#fffbeb;border:1px dashed #f59e0b;color:#92400e;border-radius:13px;padding:11px;font-size:13px;margin:10px 0}
-.price{font-size:26px;font-weight:900;color:#7a0d0d;text-align:center}
-.notif{display:flex;gap:11px}.notif .ic{width:44px;height:44px;border-radius:14px;background:#fee2e2;display:grid;place-items:center;font-size:21px;flex:none}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);background:#fff;border-top:1px solid #f5f5f4;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:9}
-nav button{background:none;border:0;font-size:11px;color:#78716c;cursor:pointer}nav button div{font-size:22px}nav button.on{color:#b91c1c;font-weight:900}
-.wa{position:fixed;bottom:96px;left:max(14px,calc(50% - 201px));background:#22c55e;color:#fff;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:27px;text-decoration:none;box-shadow:0 8px 22px #0004;z-index:9}
-.toast{position:fixed;bottom:170px;left:50%;transform:translateX(-50%);background:#241612;color:#fff;padding:12px 18px;border-radius:99px;display:none;z-index:20;font-weight:700;white-space:nowrap}
+.timeline{margin:10px 8px 0 0;border-right:3px solid #fecaca;padding-right:19px}.tl{position:relative;padding:0 0 18px}.tl:before{content:"";position:absolute;right:-28px;top:3px;width:15px;height:15px;border-radius:50%;background:#d6d3d1;border:3px solid #fff}.tl.done:before{background:#16a34a}.tl.now:before{background:#dc2626;box-shadow:0 0 0 6px #fecaca}.tl b{display:block}.tl span{color:#78716c;font-size:13px}
+.note{background:#fffbeb;border:1.5px dashed #f59e0b;color:#92400e;border-radius:13px;padding:11px;font-size:13px;margin:10px 0;line-height:1.7}
+.price{font-size:30px;font-weight:900;color:#7a0d0d;text-align:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 6px;border-bottom:1px solid #f5f5f4;text-align:right}th{color:#78716c;font-size:12px}td:last-child{font-weight:900;color:#7a0d0d}
+.notif{display:flex;gap:11px;align-items:flex-start}.notif .ic{width:46px;height:46px;border-radius:15px;background:#fee2e2;display:grid;place-items:center;font-size:22px;flex:none}
+.loc{display:flex;gap:12px;align-items:flex-start}.loc .ic{width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,#fef3c7,#fee2e2);display:grid;place-items:center;font-size:24px;flex:none}
+.menuitem{display:flex;justify-content:space-between;align-items:center;padding:15px 4px;border-bottom:1px solid #f5f5f4;cursor:pointer;font-weight:800}.menuitem:last-child{border:0}.menuitem span{color:#a8a29e}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);background:#fff;border-top:1px solid #f0e6dd;display:grid;grid-template-columns:1fr 1fr 1.15fr 1fr 1fr;padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -6px 24px #0001}
+nav button{background:none;border:0;font-size:11px;color:#78716c;cursor:pointer;padding:4px 0}nav button div{font-size:22px;line-height:1.15}nav button.on{color:#b91c1c;font-weight:900}
+nav .cta{margin-top:-26px}nav .cta div{width:58px;height:58px;margin:0 auto 2px;border-radius:50%;background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;display:grid;place-items:center;font-size:29px;border:4px solid #fff8f2;box-shadow:0 9px 22px #b91c1c66}
+.wa{position:fixed;bottom:104px;left:max(14px,calc(50% - 201px));background:#22c55e;color:#fff;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:27px;text-decoration:none;box-shadow:0 8px 22px #0004;z-index:19}
+.toast{position:fixed;bottom:180px;left:50%;transform:translateX(-50%);background:#241612;color:#fff;padding:12px 18px;border-radius:99px;display:none;z-index:40;font-weight:800;white-space:nowrap;max-width:92vw}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#fff;border-radius:17px;padding:14px 4px;text-align:center;box-shadow:0 4px 14px #0000000d}.stat div{font-size:24px}.stat b{display:block;font-size:19px;color:#7a0d0d}.stat span{font-size:12px;color:#78716c;font-weight:700}
+a{text-decoration:none}
 </style></head><body><div class="phone">
 <div class="demo">نموذج تجريبي — كل البيانات والأسعار للتوضيح فقط</div>
 
+<!-- HOME -->
 <section class="screen on" id="home">
-<header class="hero"><div class="top"><div class="logo"><div class="globe">🌍</div><div><b>وكالة الفحل</b><small>لخدمات الشحن الجوي</small></div></div>
-<button class="bell" onclick="go('notif')">🔔<i>3</i></button></div>
-<h1>شحنتك الجوية،<br>من بابك لبابهم ✈️</h1><p>اطلب، تابع، واستلم — كل خطوة توصلك إشعار.</p></header>
+<header class="hero"><div class="top"><div class="logo"><div class="globe">🌍</div><div><b>وكالة الفحل</b><small>لخدمات الشحن الجوي ✈️</small></div></div>
+<button class="bell" onclick="go('notif')" aria-label="الإشعارات">🔔<i>3</i></button></div>
+<h1>أين شحنتك الآن؟<br>تتبع شحنتك لحظة بلحظة</h1><p>شحن جوي سريع وآمن — من بابك لبابهم، وكل خطوة توصلك إشعار.</p>
+<div class="chips"><span class="chip">✈️ شحن جوي</span><span class="chip">🛃 تخليص جمركي</span><span class="chip">🚚 توصيل لباب البيت</span></div></header>
 
-<div class="search"><label>تتبّع شحنتك برقمها</label><div class="row"><input id="trackId" value="FH-2027-0142" style="flex:2"><button class="btn" style="flex:1" onclick="go('track')">تتبّع</button></div></div>
+<div class="trackbox"><label for="trackId">🔎 تتبّع شحنتك برقم التتبع</label>
+<div class="row"><input id="trackId" value="FH-2027-0142" style="flex:2;direction:ltr;text-align:left;font-weight:800" placeholder="FH-2027-0000"><button class="btn" style="flex:1" onclick="track()">تتبّع الآن</button></div>
+<div class="hint">جرّب: FH-2027-0142 أو FH-2027-0138 أو FH-2027-0121 (أرقام تجريبية)</div>
+<div class="result" id="trackResult"></div></div>
 
 <main>
-<div class="sec"><b>خدماتنا</b><span>الكل</span></div>
+<div class="sec"><b>خدماتنا</b><span onclick="go('more')">الكل ›</span></div>
 <div class="grid">
 <div class="tile" onclick="go('new')"><div>📦</div><span>شحن جديد</span></div>
-<div class="tile" onclick="go('track')"><div>📍</div><span>تتبع</span></div>
-<div class="tile" onclick="go('new')"><div>🧮</div><span>احسب السعر</span></div>
-<div class="tile" onclick="go('admin')"><div>🛠️</div><span>الإدارة</span></div>
-<div class="tile"><div>🛃</div><span>تخليص جمركي</span></div>
-<div class="tile"><div>🎁</div><span>تغليف آمن</span></div>
-<div class="tile"><div>🚚</div><span>استلام وتوصيل</span></div>
-<div class="tile"><div>💬</div><span>دعم واتساب</span></div>
+<div class="tile" onclick="document.getElementById('trackId').focus();window.scrollTo({top:0,behavior:'smooth'})"><div>📍</div><span>تتبع شحنة</span></div>
+<div class="tile" onclick="go('rates')"><div>🧮</div><span>احسب السعر</span></div>
+<div class="tile" onclick="go('locations')"><div>🏢</div><span>فروعنا</span></div>
+<div class="tile" onclick="go('new')"><div>🛃</div><span>تخليص جمركي</span></div>
+<div class="tile" onclick="go('new')"><div>🎁</div><span>تغليف آمن</span></div>
+<div class="tile" onclick="go('new')"><div>🚚</div><span>استلام وتوصيل</span></div>
+<div class="tile" onclick="openWA('مرحباً وكالة الفحل، عندي استفسار عن الشحن الجوي')"><div>💬</div><span>دعم واتساب</span></div>
 </div>
 
-<div class="banner"><b>شحن جوي سريع وآمن 🌍</b><p>بضائع تجارية، أمتعة شخصية، ومستندات — بمتابعة لحظة بلحظة.</p></div>
+<div class="promo"><b>عرض الموسم 🎉 خصم على الشحنات الثقيلة</b><p>كلما زاد الوزن قلّ سعر الكيلو — احسب سعرك التقديري في ثوانٍ.</p><button onclick="go('rates')">احسب سعرك الآن 🧮</button></div>
 
-<div class="sec"><b>شحناتي الجارية</b><span onclick="go('mine')">عرض الكل</span></div>
-<div class="card" onclick="go('track')"><div class="ship"><div><span class="id">FH-2027-0142</span><div class="muted">بضاعة تجارية · ٤٢ كجم</div></div><span class="pill blue">في الجو ✈️</span></div>
-<div class="progress"><i style="width:65%"></i></div><div class="route"><span>الخرطوم</span><span>← ✈ ←</span><span>دبي</span></div>
+<div class="sec"><b>شحناتي الجارية</b><span onclick="go('mine')">عرض الكل ›</span></div>
+<div class="card" onclick="showShip('FH-2027-0142')"><div class="ship"><div><span class="id">FH-2027-0142</span><div class="muted">بضاعة تجارية · ٤٢ كجم · ٥ قطع</div></div><span class="pill blue">في الجو ✈️</span></div>
+<div class="progress"><i style="width:65%"></i></div><div class="route"><span>الخرطوم 🇸🇩</span><span class="plane">← ✈ ←</span><span>دبي 🇦🇪</span></div>
 <div class="muted">الوصول المتوقع: غداً (تجريبي)</div></div>
 
-<div class="card"><div class="ship"><div><span class="id">FH-2027-0138</span><div class="muted">أمتعة شخصية · ١٨ كجم</div></div><span class="pill">بانتظار الإقلاع</span></div>
-<div class="progress"><i style="width:30%"></i></div><div class="route"><span>بورتسودان</span><span>← ✈ ←</span><span>القاهرة</span></div></div>
+<div class="card" onclick="showShip('FH-2027-0138')"><div class="ship"><div><span class="id">FH-2027-0138</span><div class="muted">أمتعة شخصية · ١٨ كجم · ٢ قطعة</div></div><span class="pill">بانتظار الإقلاع 🛫</span></div>
+<div class="progress"><i style="width:30%"></i></div><div class="route"><span>بورتسودان 🇸🇩</span><span class="plane">← ✈ ←</span><span>القاهرة 🇪🇬</span></div>
+<div class="muted">الإقلاع المتوقع: الليلة (تجريبي)</div></div>
 </main></section>
 
-<section class="screen" id="new"><header class="hero"><h1>طلب شحنة جديدة 📦</h1><p>املأ البيانات ويوصلك تأكيد من الوكالة.</p></header><main>
-<div class="card"><label>من</label><select id="from"><option>الخرطوم</option><option>بورتسودان</option><option>ود مدني</option><option>أخرى</option></select>
-<label>إلى</label><select id="to"><option>دبي</option><option>القاهرة</option><option>الرياض</option><option>جدة</option><option>أخرى</option></select>
-<label>نوع البضاعة</label><select id="goods"><option>بضاعة تجارية</option><option>أمتعة شخصية</option><option>مستندات</option><option>أدوية / مواد حساسة</option></select>
-<div class="row"><div><label>الوزن (كجم)</label><input id="weight" type="number" value="10" min="1"></div>
-<div><label>عدد القطع</label><input type="number" value="2" min="1"></div></div>
-<label>وصف مختصر</label><textarea id="desc" rows="2" placeholder="مثال: كراتين ملابس"></textarea>
-<button class="btn gold" onclick="estimate()">احسب السعر التقديري</button>
-<div id="est" style="display:none"><div class="note">⚠️ سعر <b>تقديري تجريبي</b> للتوضيح فقط — السعر النهائي تؤكده الوكالة بعد المعاينة.</div>
-<div class="price" id="estPrice"></div></div>
-<button class="btn" style="margin-top:12px" onclick="sendWA()">أرسل الطلب واتساب 💬</button>
+<!-- RATES -->
+<section class="screen" id="rates"><header class="hero"><h1>الأسعار وحاسبة الشحن 🧮</h1><p>اعرف سعرك التقديري قبل ما تشحن.</p></header><main>
+<div class="card"><label>من</label><select id="rFrom"><option>الخرطوم</option><option>بورتسودان</option><option>ود مدني</option></select>
+<label>إلى</label><select id="rTo"><option>دبي</option><option>القاهرة</option><option>الرياض</option><option>جدة</option><option>الدوحة</option></select>
+<label>نوع الشحنة</label><select id="rType"><option value="1">بضاعة تجارية</option><option value="0.9">أمتعة شخصية</option><option value="0.6">مستندات</option><option value="1.4">مواد حساسة / أدوية</option></select>
+<label>الوزن (كجم)</label><input id="rWeight" type="number" value="20" min="1">
+<button class="btn gold" onclick="quote()">احسب السعر التقديري</button>
+<div id="quoteOut"></div></div>
+
+<div class="sec"><b>أسعار الكيلو التقريبية</b></div>
+<div class="card"><table><tr><th>المسار</th><th>المدة</th><th>سعر الكيلو</th></tr>
+<tr><td>الخرطوم ← دبي</td><td>٢–٤ أيام</td><td>٥ $ تقديري تجريبي</td></tr>
+<tr><td>الخرطوم ← القاهرة</td><td>٢–٣ أيام</td><td>٤ $ تقديري تجريبي</td></tr>
+<tr><td>الخرطوم ← الرياض / جدة</td><td>٣–٥ أيام</td><td>٥٫٥ $ تقديري تجريبي</td></tr>
+<tr><td>بورتسودان ← دبي</td><td>٣–٥ أيام</td><td>٥٫٥ $ تقديري تجريبي</td></tr></table>
+<div class="note">⚠️ كل الأسعار <b>تقديري تجريبي</b> للتوضيح فقط — السعر النهائي تؤكده الوكالة بعد الوزن والمعاينة.</div></div>
+</main></section>
+
+<!-- NEW SHIPMENT -->
+<section class="screen" id="new"><header class="hero"><h1>طلب شحنة جديدة 📦</h1><p>املأ البيانات ويصل طلبك للوكالة واتساب مباشرة.</p></header><main>
+<div class="card"><label>اسمك</label><input id="nName" placeholder="مثال: محمد أحمد">
+<label>رقم هاتفك</label><input id="nPhone" placeholder="09xxxxxxxx" inputmode="tel">
+<label>من</label><select id="nFrom"><option>الخرطوم</option><option>بورتسودان</option><option>ود مدني</option><option>أخرى</option></select>
+<label>إلى</label><select id="nTo"><option>دبي</option><option>القاهرة</option><option>الرياض</option><option>جدة</option><option>الدوحة</option><option>أخرى</option></select>
+<label>اسم المستلم ومدينته</label><input id="nReceiver" placeholder="مثال: خالد — دبي">
+<label>نوع البضاعة</label><select id="nGoods"><option>بضاعة تجارية</option><option>أمتعة شخصية</option><option>مستندات</option><option>أدوية / مواد حساسة</option><option>أخرى</option></select>
+<div class="row"><div><label>الوزن التقريبي (كجم)</label><input id="nWeight" type="number" value="10" min="1"></div>
+<div><label>عدد القطع</label><input id="nPieces" type="number" value="2" min="1"></div></div>
+<label>خدمات إضافية</label><select id="nExtra"><option>بدون إضافات</option><option>تغليف آمن 🎁</option><option>استلام من الباب 🚚</option><option>تغليف + استلام من الباب</option><option>توصيل لباب المستلم</option></select>
+<label>وصف مختصر</label><textarea id="nDesc" rows="2" placeholder="مثال: كراتين ملابس"></textarea>
+<button class="btn gold" onclick="estimateNew()">احسب السعر التقديري</button>
+<div id="estOut"></div>
+<button class="btn green" style="margin-top:12px" onclick="sendWA()">أرسل الطلب واتساب 💬</button>
+<div class="hint">يُرسل إلى رقم الوكالة ‎+249115835105‎ — تؤكد الوكالة السعر والموعد قبل الشحن.</div>
 </div></main></section>
 
-<section class="screen" id="mine"><header class="hero"><h1>شحناتي 📦</h1><p>كل شحناتك وحالتها في مكان واحد.</p></header><main>
-<div class="card" onclick="go('track')"><div class="ship"><span class="id">FH-2027-0142</span><span class="pill blue">في الجو ✈️</span></div><div class="route" style="margin-top:8px"><span>الخرطوم</span><span>←</span><span>دبي</span></div><div class="muted">٤٢ كجم · بضاعة تجارية</div></div>
-<div class="card"><div class="ship"><span class="id">FH-2027-0138</span><span class="pill">بانتظار الإقلاع</span></div><div class="route" style="margin-top:8px"><span>بورتسودان</span><span>←</span><span>القاهرة</span></div><div class="muted">١٨ كجم · أمتعة شخصية</div></div>
-<div class="card"><div class="ship"><span class="id">FH-2027-0121</span><span class="pill green">تم التسليم ✅</span></div><div class="route" style="margin-top:8px"><span>الخرطوم</span><span>←</span><span>الرياض</span></div><div class="muted">٧ كجم · مستندات</div></div>
+<!-- MY SHIPMENTS + TIMELINE -->
+<section class="screen" id="mine"><header class="hero"><h1>شحناتي 📦</h1><p>كل شحناتك وحالتها خطوة بخطوة.</p></header><main>
+<div id="shipList"></div>
+<div class="sec"><b>تفاصيل الشحنة المختارة</b></div>
+<div class="card" id="shipDetail"></div>
 </main></section>
 
-<section class="screen" id="track"><header class="hero"><h1>تتبع الشحنة 📍</h1><p>FH-2027-0142 · الخرطوم ← دبي</p></header><main>
-<div class="card"><div class="ship"><b>الحالة الآن: في الجو ✈️</b><span class="pill blue">٦٥٪</span></div>
-<div class="progress"><i style="width:65%"></i></div>
-<div class="timeline">
-<div class="tl done"><b>تم استلام الشحنة</b><span>مكتب الوكالة · أمس ١٠:٣٠ ص (تجريبي)</span></div>
-<div class="tl done"><b>تم التغليف والوزن</b><span>٤٢ كجم · ٥ قطع</span></div>
-<div class="tl done"><b>التخليص الجمركي</b><span>اكتملت الإجراءات</span></div>
-<div class="tl now"><b>أقلعت الطائرة ✈️</b><span>في الطريق إلى دبي</span></div>
-<div class="tl"><b>الوصول والتخليص</b><span>بانتظار الوصول</span></div>
-<div class="tl"><b>التسليم للعميل</b><span>آخر خطوة 🎉</span></div>
-</div></div>
-<a href="https://wa.me/249115835105?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B4%D8%AD%D9%86%D8%AA%D9%8A%20FH-2027-0142" style="text-decoration:none"><button class="btn gold">استفسر واتساب 💬</button></a>
+<!-- LOCATIONS -->
+<section class="screen" id="locations"><header class="hero"><h1>فروعنا ومواقعنا 🏢</h1><p>سلّم واستلم من أقرب فرع ليك. (عناوين تجريبية)</p></header><main>
+<div class="card loc"><div class="ic">🇸🇩</div><div><b>الفرع الرئيسي — الخرطوم</b><div class="muted">شارع المطار (تجريبي) · السبت–الخميس ٨ص–٨م</div><button class="btn ghost" style="margin-top:8px;padding:9px" onclick="openWA('مرحباً، عايز عنوان فرع الخرطوم وساعات العمل')">اسأل واتساب 💬</button></div></div>
+<div class="card loc"><div class="ic">⚓</div><div><b>بورتسودان</b><div class="muted">قرب الميناء (تجريبي) · السبت–الخميس ٨ص–٦م</div></div></div>
+<div class="card loc"><div class="ic">🇦🇪</div><div><b>مكتب الاستلام — دبي</b><div class="muted">منطقة الشحن الجوي (تجريبي) · استلام وتوصيل داخل الإمارات</div></div></div>
+<div class="card loc"><div class="ic">🇪🇬</div><div><b>مكتب الاستلام — القاهرة</b><div class="muted">قرب مطار القاهرة (تجريبي)</div></div></div>
+<div class="card loc"><div class="ic">🇸🇦</div><div><b>مكتب الاستلام — الرياض / جدة</b><div class="muted">استلام وتوصيل داخل السعودية (تجريبي)</div></div></div>
+<div class="note">في النسخة الكاملة: خريطة تفاعلية واتجاهات لكل فرع 📍</div>
 </main></section>
 
-<section class="screen" id="notif"><header class="hero"><h1>الإشعارات 🔔</h1><p>كل تحديث على شحنتك يوصلك هنا.</p></header><main>
-<div class="card notif"><div class="ic">✈️</div><div><b>شحنتك أقلعت!</b><div class="muted">FH-2027-0142 في الطريق إلى دبي · قبل ساعة</div></div></div>
-<div class="card notif"><div class="ic">🛃</div><div><b>اكتمل التخليص الجمركي</b><div class="muted">FH-2027-0142 · أمس</div></div></div>
-<div class="card notif"><div class="ic">📦</div><div><b>استلمنا شحنتك</b><div class="muted">FH-2027-0138 بانتظار الإقلاع · أمس</div></div></div>
+<!-- NOTIFICATIONS -->
+<section class="screen" id="notif"><header class="hero"><h1>الإشعارات 🔔</h1><p>كل تحديث على شحنتك يوصلك هنا أول بأول.</p></header><main>
+<div class="card notif"><div class="ic">✈️</div><div><b>شحنتك أقلعت!</b><div class="muted"><span class="id">FH-2027-0142</span> في الطريق إلى دبي · قبل ساعة (تجريبي)</div></div></div>
+<div class="card notif"><div class="ic">🛃</div><div><b>اكتمل التخليص الجمركي</b><div class="muted"><span class="id">FH-2027-0142</span> جاهزة للإقلاع · أمس</div></div></div>
+<div class="card notif"><div class="ic">📦</div><div><b>استلمنا شحنتك</b><div class="muted"><span class="id">FH-2027-0138</span> بانتظار الإقلاع إلى القاهرة · أمس</div></div></div>
+<div class="card notif"><div class="ic">✅</div><div><b>تم التسليم بنجاح</b><div class="muted"><span class="id">FH-2027-0121</span> سُلّمت في الرياض · قبل ٣ أيام</div></div></div>
+<button class="btn ghost" onclick="toast('تم تعليم الكل كمقروء ✅ (تجريبي)')">تعليم الكل كمقروء</button>
 </main></section>
 
-<section class="screen" id="admin"><header class="hero"><h1>لوحة الإدارة 🛠️</h1><p>للوكالة: الطلبات وتحديث حالات الشحن.</p></header><main>
-<div class="grid" style="grid-template-columns:repeat(3,1fr)">
-<div class="tile"><div>📥</div><b>١٢</b><span>طلب اليوم</span></div>
-<div class="tile"><div>✈️</div><b>٨</b><span>في الجو</span></div>
-<div class="tile"><div>✅</div><b>٤٥</b><span>سُلّمت</span></div></div>
-<div class="sec"><b>طلبات جديدة</b></div>
-<div class="card"><div class="ship"><span class="id">طلب #٢٣١</span><span class="pill">جديد</span></div><div class="muted">الخرطوم ← جدة · ٢٥ كجم · بضاعة تجارية</div>
-<div class="row" style="margin-top:10px"><button class="btn" onclick="toast('تم قبول الطلب ✅ (تجريبي)')">قبول</button><button class="btn ghost" onclick="toast('تم فتح واتساب العميل 💬')">مراسلة</button></div></div>
+<!-- MORE + ADMIN -->
+<section class="screen" id="more"><header class="hero"><h1>المزيد ☰</h1><p>حسابك، فروعنا، وإدارة الوكالة.</p></header><main>
+<div class="card">
+<div class="menuitem" onclick="go('notif')"><span style="color:#241612">🔔 الإشعارات</span><span>٣ جديدة ›</span></div>
+<div class="menuitem" onclick="go('locations')"><span style="color:#241612">🏢 فروعنا ومواقعنا</span><span>›</span></div>
+<div class="menuitem" onclick="go('rates')"><span style="color:#241612">🧮 الأسعار والحاسبة</span><span>›</span></div>
+<div class="menuitem" onclick="openWA('مرحباً وكالة الفحل، عندي استفسار')"><span style="color:#241612">💬 تواصل واتساب</span><span dir="ltr">+249115835105</span></div>
+<div class="menuitem" onclick="toast('صفحة الشروط والأحكام (تجريبي)')"><span style="color:#241612">📜 الشروط والأحكام</span><span>›</span></div>
+</div>
+
+<div class="sec"><b>لوحة إدارة الوكالة 🛠️</b><span class="pill red">للوكالة فقط</span></div>
+<div class="stats">
+<div class="stat"><div>📥</div><b>١٢</b><span>طلب اليوم</span></div>
+<div class="stat"><div>✈️</div><b>٨</b><span>في الجو</span></div>
+<div class="stat"><div>✅</div><b>٤٥</b><span>سُلّمت</span></div></div>
+<div class="sec"><b>طلبات جديدة واردة</b></div>
+<div class="card"><div class="ship"><span class="id">طلب #٢٣١</span><span class="pill">جديد</span></div><div class="muted">الخرطوم ← جدة · ٢٥ كجم · بضاعة تجارية (تجريبي)</div>
+<div class="row" style="margin-top:10px"><button class="btn" onclick="toast('تم قبول الطلب وإنشاء رقم تتبع ✅ (تجريبي)')">قبول الطلب</button><button class="btn ghost" onclick="toast('يُفتح واتساب العميل 💬 (تجريبي)')">مراسلة العميل</button></div></div>
+<div class="card"><div class="ship"><span class="id">طلب #٢٣٠</span><span class="pill">جديد</span></div><div class="muted">بورتسودان ← دبي · ٦٠ كجم · أمتعة شخصية (تجريبي)</div>
+<div class="row" style="margin-top:10px"><button class="btn" onclick="toast('تم قبول الطلب وإنشاء رقم تتبع ✅ (تجريبي)')">قبول الطلب</button><button class="btn ghost" onclick="toast('يُفتح واتساب العميل 💬 (تجريبي)')">مراسلة العميل</button></div></div>
 <div class="sec"><b>تحديث حالة شحنة</b></div>
-<div class="card"><label>الشحنة</label><select><option>FH-2027-0142</option><option>FH-2027-0138</option></select>
-<label>الحالة الجديدة</label><select id="status"><option>تم الاستلام</option><option>التخليص الجمركي</option><option selected>في الجو ✈️</option><option>وصلت</option><option>تم التسليم ✅</option></select>
-<button class="btn gold" onclick="toast('تم التحديث وإشعار العميل 🔔 (تجريبي)')">حدّث وأشعر العميل</button>
-<div class="note">في النسخة الكاملة: تحديثك هنا يظهر عند العميل فوراً مع إشعار.</div></div>
+<div class="card"><label>الشحنة</label><select id="aShip"><option>FH-2027-0142</option><option>FH-2027-0138</option><option>FH-2027-0121</option></select>
+<label>الحالة الجديدة</label><select id="aStatus"><option>تم الاستلام 📦</option><option>التغليف والوزن 🎁</option><option>التخليص الجمركي 🛃</option><option selected>في الجو ✈️</option><option>وصلت وجهتها 🛬</option><option>خرجت للتوصيل 🚚</option><option>تم التسليم ✅</option></select>
+<button class="btn gold" onclick="toast('تم التحديث وإشعار العميل فوراً 🔔 (تجريبي)')">حدّث الحالة وأشعر العميل</button>
+<div class="note">في النسخة الكاملة: تحديثك هنا يظهر عند العميل في التتبع فوراً مع إشعار 🔔</div></div>
 </main></section>
 
-<a class="wa" href="https://wa.me/249115835105" target="_blank" title="واتساب الوكالة">💬</a>
+<a class="wa" href="https://wa.me/249115835105" target="_blank" rel="noopener" title="واتساب الوكالة">💬</a>
 <nav>
 <button class="on" data-s="home" onclick="go('home')"><div>🏠</div>الرئيسية</button>
-<button data-s="new" onclick="go('new')"><div>➕</div>شحن جديد</button>
+<button data-s="rates" onclick="go('rates')"><div>🧮</div>الأسعار</button>
+<button class="cta" data-s="new" onclick="go('new')"><div>＋</div>شحن جديد</button>
 <button data-s="mine" onclick="go('mine')"><div>📦</div>شحناتي</button>
-<button data-s="notif" onclick="go('notif')"><div>🔔</div>الإشعارات</button>
-<button data-s="admin" onclick="go('admin')"><div>🛠️</div>الإدارة</button>
+<button data-s="more" onclick="go('more')"><div>☰</div>المزيد</button>
 </nav><div class="toast" id="toast"></div></div>
 <script>
+const WA='249115835105';
+const SHIPS={
+'FH-2027-0142':{from:'الخرطوم 🇸🇩',to:'دبي 🇦🇪',desc:'بضاعة تجارية · ٤٢ كجم · ٥ قطع',status:'في الجو ✈️',cls:'blue',pct:65,eta:'الوصول المتوقع: غداً (تجريبي)',steps:[['تم استلام الشحنة','مكتب الخرطوم · أمس ١٠:٣٠ ص','done'],['تم التغليف والوزن','٤٢ كجم · ٥ قطع','done'],['التخليص الجمركي','اكتملت الإجراءات 🛃','done'],['أقلعت الطائرة ✈️','في الطريق إلى دبي','now'],['الوصول والتخليص','بانتظار الوصول',''],['التسليم للعميل','آخر خطوة 🎉','']]},
+'FH-2027-0138':{from:'بورتسودان 🇸🇩',to:'القاهرة 🇪🇬',desc:'أمتعة شخصية · ١٨ كجم · ٢ قطعة',status:'بانتظار الإقلاع 🛫',cls:'',pct:30,eta:'الإقلاع المتوقع: الليلة (تجريبي)',steps:[['تم استلام الشحنة','مكتب بورتسودان · أمس','done'],['تم التغليف والوزن','١٨ كجم · ٢ قطعة','done'],['التخليص الجمركي','جارٍ الآن 🛃','now'],['الإقلاع ✈️','بانتظار الإقلاع',''],['الوصول والتخليص','—',''],['التسليم للعميل','آخر خطوة 🎉','']]},
+'FH-2027-0121':{from:'الخرطوم 🇸🇩',to:'الرياض 🇸🇦',desc:'مستندات · ٧ كجم · ١ قطعة',status:'تم التسليم ✅',cls:'green',pct:100,eta:'سُلّمت قبل ٣ أيام (تجريبي)',steps:[['تم استلام الشحنة','مكتب الخرطوم','done'],['التخليص الجمركي','اكتمل 🛃','done'],['أقلعت الطائرة ✈️','إلى الرياض','done'],['وصلت وتم التخليص','الرياض','done'],['تم التسليم ✅','استلمها العميل 🎉','done']]}
+};
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
-document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));window.scrollTo(0,0)}
-function estimate(){let w=+document.getElementById('weight').value||1;
-document.getElementById('est').style.display='block';
-document.getElementById('estPrice').textContent='≈ '+(w*5).toLocaleString('ar')+' $ تقديري تجريبي'}
-function sendWA(){let t=`طلب شحنة جديدة - وكالة الفحل%0Aمن: ${from.value}%0Aإلى: ${to.value}%0Aالنوع: ${goods.value}%0Aالوزن: ${weight.value} كجم%0A${desc.value}`;
-open('https://wa.me/249115835105?text='+t,'_blank')}
-function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+const map={notif:'more',locations:'more',track:'home'};const navId=map[id]||id;
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===navId));window.scrollTo(0,0)}
+function shipCard(id,s){return `<div class="ship"><div><span class="id">${id}</span><div class="muted">${s.desc}</div></div><span class="pill ${s.cls}">${s.status}</span></div>
+<div class="progress"><i style="width:${s.pct}%"></i></div><div class="route"><span>${s.from}</span><span class="plane">← ✈ ←</span><span>${s.to}</span></div>
+<div class="muted">${s.eta} · اكتمل ${s.pct}٪</div>`}
+function track(){const id=document.getElementById('trackId').value.trim().toUpperCase();const box=document.getElementById('trackResult');const s=SHIPS[id];
+box.classList.add('on');
+if(!s){box.innerHTML=`<b>⚠️ ما لقينا الشحنة دي</b><div class="muted">تأكد من رقم التتبع، أو جرّب FH-2027-0142 (تجريبي). للمساعدة راسلنا واتساب.</div>
+<button class="btn green" style="margin-top:10px" onclick="openWA('مرحباً، ما لقيت شحنتي برقم ${id}')">اسأل واتساب 💬</button>`;return}
+box.innerHTML=shipCard(id,s)+`<button class="btn gold" style="margin-top:12px" onclick="showShip('${id}')">شوف خطوات الشحنة كاملة 📍</button>`}
+function showShip(id){go('mine');renderDetail(id)}
+function renderDetail(id){const s=SHIPS[id];
+document.getElementById('shipDetail').innerHTML=shipCard(id,s)+`<div class="timeline" style="margin-top:16px">`+
+s.steps.map(st=>`<div class="tl ${st[2]}"><b>${st[0]}</b><span>${st[1]}</span></div>`).join('')+`</div>
+<button class="btn green" onclick="openWA('استفسار عن شحنتي ${id}')">استفسر عن الشحنة واتساب 💬</button>`}
+document.getElementById('shipList').innerHTML=Object.entries(SHIPS).map(([id,s])=>
+`<div class="card" onclick="renderDetail('${id}');document.getElementById('shipDetail').scrollIntoView({behavior:'smooth'})">${shipCard(id,s)}</div>`).join('');
+renderDetail('FH-2027-0142');
+const RATES={'دبي':5,'القاهرة':4,'الرياض':5.5,'جدة':5.5,'الدوحة':5.5,'أخرى':6};
+function calc(to,weight,factor){let per=RATES[to]||5;if(weight>=50)per*=0.85;else if(weight>=20)per*=0.92;return{per:per*factor,total:per*factor*weight}}
+function quote(){const to=document.getElementById('rTo').value,w=Math.max(1,+document.getElementById('rWeight').value||1),f=+document.getElementById('rType').value;
+const c=calc(to,w,f);
+document.getElementById('quoteOut').innerHTML=`<div class="note">⚠️ سعر <b>تقديري تجريبي</b> للتوضيح فقط — النهائي تؤكده الوكالة بعد المعاينة.</div>
+<div class="price">≈ ${c.total.toFixed(0)} $ <span style="font-size:15px">تقديري تجريبي</span></div>
+<div class="muted" style="text-align:center">${document.getElementById('rFrom').value} ← ${to} · ${w} كجم · ≈ ${c.per.toFixed(2)} $/كجم تقديري تجريبي</div>
+<button class="btn green" style="margin-top:12px" onclick="go('new')">اطلب الشحنة الآن 📦</button>`}
+function estimateNew(){const to=document.getElementById('nTo').value,w=Math.max(1,+document.getElementById('nWeight').value||1);const c=calc(to,w,1);
+document.getElementById('estOut').innerHTML=`<div class="note">⚠️ سعر <b>تقديري تجريبي</b> للتوضيح فقط — النهائي تؤكده الوكالة بعد المعاينة.</div><div class="price">≈ ${c.total.toFixed(0)} $ <span style="font-size:15px">تقديري تجريبي</span></div>`}
+function openWA(text){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text),'_blank')}
+function sendWA(){const g=id=>document.getElementById(id).value.trim();
+const t=`طلب شحنة جديدة — وكالة الفحل لخدمات الشحن الجوي ✈️\nالاسم: ${g('nName')||'—'}\nالهاتف: ${g('nPhone')||'—'}\nمن: ${g('nFrom')}\nإلى: ${g('nTo')}\nالمستلم: ${g('nReceiver')||'—'}\nالنوع: ${g('nGoods')}\nالوزن التقريبي: ${g('nWeight')} كجم · القطع: ${g('nPieces')}\nخدمات إضافية: ${g('nExtra')}\nالوصف: ${g('nDesc')||'—'}\n(طلب من نموذج التطبيق التجريبي)`;
+openWA(t)}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
+track();
 </script></body></html>
